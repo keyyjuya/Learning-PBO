@@ -110,7 +110,7 @@ export function ExamSimulationClient({ questions }: { questions: QuestionItem[] 
       ),
     });
     saveExamResult(result);
-    router.push(`/hasil/${result.id}`);
+    router.push(`/hasil/?id=${encodeURIComponent(result.id)}`);
   }, [session, sessionQuestions, questions, saveExamResult, router]);
 
   useEffect(() => {

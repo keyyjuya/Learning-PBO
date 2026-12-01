@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import {
   ArrowLeft,
@@ -45,7 +46,9 @@ function describeUserAnswer(
 
 type ReviewFilter = "all" | "correct" | "incorrect" | "unanswered";
 
-export function ExamResultClient({ resultId }: { resultId: string }) {
+export function ExamResultClient() {
+  const searchParams = useSearchParams();
+  const resultId = searchParams.get("id") ?? "";
   const hasHydrated = useLearningStore((s) => s.hasHydrated);
   const examHistory = useLearningStore((s) => s.examHistory);
   const updateExamSelfRubric = useLearningStore((s) => s.updateExamSelfRubric);

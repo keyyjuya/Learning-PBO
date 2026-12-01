@@ -119,6 +119,19 @@ npm run start
 $env:PORT=3210; npm run start
 ```
 
+### Deploy ke GitHub Pages
+
+Situs live: <https://zann06.github.io/PBOVERSE/>
+
+Ekspor statis dibuat otomatis oleh workflow `.github/workflows/deploy-pages.yml` setiap kali `main` di-push. Untuk menghasilkan ekspor statis secara lokal:
+
+```bash
+# PowerShell
+$env:GITHUB_PAGES="true"; npm run build
+```
+
+Hasil ekspor berada di `out/` dan memakai `basePath` `/PBOVERSE` agar aset serta tautan tetap benar saat disajikan dari GitHub Pages. Tanpa variabel `GITHUB_PAGES`, `npm run build` tetap menghasilkan build Next.js biasa yang bisa dijalankan dengan `npm run start`.
+
 ### Pemeriksaan kualitas
 
 ```bash
@@ -134,8 +147,8 @@ npm run build      # build produksi
 | Perintah | Fungsi |
 |---|---|
 | `npm run dev` | Menjalankan server pengembangan Next.js. |
-| `npm run build` | Membuat build produksi (28 halaman statis/SSG + 1 rute dinamis). |
-| `npm run start` | Menjalankan hasil build produksi. |
+| `npm run build` | Membuat build produksi (semua halaman statis/SSG). |
+| `npm run start` | Menjalankan hasil build produksi (build Next.js biasa). |
 | `npm run lint` | Menjalankan ESLint untuk seluruh proyek. |
 
 ---
@@ -153,7 +166,7 @@ npm run build      # build produksi
 | `/praktik-kode` | Ruang praktik Java dengan Monaco Editor dan validasi prediksi output. |
 | `/simulasi-uas` | Ringkasan paket, komposisi soal, dan tombol mulai/lanjutkan. |
 | `/simulasi-uas/mulai` | Sesi simulasi 120 menit (timer, navigasi, tandai, submit). |
-| `/hasil/[id]` | Hasil simulasi, analisis per bab, rubrik mandiri, pembahasan. |
+| `/hasil?id=<id>` | Hasil simulasi, analisis per bab, rubrik mandiri, pembahasan. |
 | `/progres` | Progres lengkap, area lemah, riwayat, ekspor/impor/reset. |
 | `/tentang` | Tujuan, integritas konten, privasi data, catatan penilaian. |
 
@@ -169,7 +182,7 @@ src/
 │   ├── materi/[slug]/          # Pembaca bab
 │   ├── latihan/[slug]/         # Latihan per bab
 │   ├── simulasi-uas/mulai/     # Sesi ujian
-│   ├── hasil/[id]/             # Hasil ujian
+│   ├── hasil/                  # Hasil ujian (ID via query string)
 │   └── ...
 ├── components/
 │   ├── chapter/                # ChapterReader, ConceptDiagram
@@ -245,9 +258,9 @@ Status terakhir:
 
 - `npx tsc --noEmit` — lolos tanpa error.
 - `npm run lint` — lolos tanpa peringatan.
-- `npm run build` — sukses; 28 halaman statis/SSG + rute dinamis `/hasil/[id]`.
+- `npm run build` — sukses; seluruh halaman statis/SSG (termasuk ekspor statis untuk GitHub Pages).
 - Seluruh rute utama merespons `200`; rute tak dikenal mengembalikan `404`.
-- Verifikasi hidrasi dengan Chrome headless: `/`, `/dashboard`, `/progres`, `/simulasi-uas/mulai`, `/praktik-kode`, `/hasil/[id]`, dan halaman bab merender konten klien yang diharapkan setelah JavaScript berjalan (termasuk sesi simulasi dan editor praktik).
+- Verifikasi hidrasi dengan Chrome headless: `/`, `/dashboard`, `/progres`, `/simulasi-uas/mulai`, `/praktik-kode`, `/hasil?id=sample`, dan halaman bab merender konten klien yang diharapkan setelah JavaScript berjalan (termasuk sesi simulasi dan editor praktik).
 - Contoh kode Java mandiri (14 snippet lintas 8 bab) dikompilasi dengan `javac` dan dijalankan dengan `java`; output aktual cocok dengan `expectedOutput` yang didokumentasikan.
 - Kelima soal `predict-output` pada paket simulasi UAS juga dikompilasi dan dijalankan; seluruh kunci jawaban cocok dengan output aktual.
 - Blueprint simulasi diverifikasi: 40 soal dengan distribusi 15/5/5/5/5/5 dan total 107 poin.

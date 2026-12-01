@@ -347,7 +347,7 @@ export function ProgressDashboardClient() {
                         </td>
                         <td className="px-2 py-2.5">
                           <Button asChild size="sm" variant="ghost">
-                            <Link href={`/hasil/${result.id}`}>
+                            <Link href={`/hasil/?id=${encodeURIComponent(result.id)}`}>
                               <FileText className="h-3.5 w-3.5" aria-hidden="true" /> Lihat hasil
                             </Link>
                           </Button>

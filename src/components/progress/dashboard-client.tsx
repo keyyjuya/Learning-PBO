@@ -297,7 +297,7 @@ export function DashboardClient() {
                     </Link>
                   </Button>
                   <Button asChild size="sm" variant="secondary">
-                    <Link href={`/hasil/${lastExam.id}`}>Lihat hasil</Link>
+                    <Link href={`/hasil/?id=${encodeURIComponent(lastExam.id)}`}>Lihat hasil</Link>
                   </Button>
                 </div>
               </>
