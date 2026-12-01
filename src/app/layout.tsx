@@ -1,0 +1,58 @@
+import type { Metadata } from "next";
+import { Inter, JetBrains_Mono } from "next/font/google";
+import "./globals.css";
+import { Navbar } from "@/components/layout/navbar";
+import { Footer } from "@/components/layout/footer";
+
+const inter = Inter({
+  variable: "--font-inter",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-jetbrains-mono",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  title: {
+    default: "PBOVERSE — Belajar PBO & Persiapan UAS",
+    template: "%s | PBOVERSE",
+  },
+  description:
+    "Platform belajar interaktif Pemrograman Berorientasi Objek (Java) berbasis Modul 1–8 beserta simulasi UAS 120 menit, latihan soal, dan pelacakan progres lokal.",
+  applicationName: "PBOVERSE",
+  keywords: [
+    "PBO",
+    "Pemrograman Berorientasi Objek",
+    "Java",
+    "UAS",
+    "belajar Java",
+    "ITERA",
+  ],
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html
+      lang="id"
+      className={`${inter.variable} ${jetbrainsMono.variable} h-full antialiased`}
+    >
+      <body className="flex min-h-full flex-col bg-white">
+        <a
+          href="#konten-utama"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-[#315E8A] focus:px-4 focus:py-2 focus:text-sm focus:text-white"
+        >
+          Lompat ke konten utama
+        </a>
+        <Navbar />
+        <main id="konten-utama" className="flex-1">
+          {children}
+        </main>
+        <Footer />
+      </body>
+    </html>
+  );
+}
