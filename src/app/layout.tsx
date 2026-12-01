@@ -20,6 +20,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://zann06.github.io/"),
   title: {
     default: "PBOVERSE — Belajar PBO & Persiapan UAS",
     template: "%s | PBOVERSE",
@@ -35,6 +36,20 @@ export const metadata: Metadata = {
     "belajar Java",
     "ITERA",
   ],
+  openGraph: {
+    type: "website",
+    locale: "id_ID",
+    siteName: "PBOVERSE",
+    title: "PBOVERSE — Belajar PBO & Persiapan UAS",
+    description:
+      "Buku belajar PBO (Java) interaktif: 8 modul, demo kode, 56 soal latihan, dan simulasi UAS 120 menit.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "PBOVERSE — Belajar PBO & Persiapan UAS",
+    description:
+      "Buku belajar PBO (Java) interaktif: 8 modul, demo kode, 56 soal latihan, dan simulasi UAS 120 menit.",
+  },
 };
 
 export const viewport: Viewport = {
