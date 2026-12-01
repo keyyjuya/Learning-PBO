@@ -9,7 +9,6 @@ import {
   ChevronDown,
   Code2,
   Compass,
-  GraduationCap,
   History,
   LayoutDashboard,
   ListChecks,
@@ -23,6 +22,7 @@ import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Dropdown } from "@/components/ui/dropdown";
 import { QuickSearch } from "@/components/layout/quick-search";
+import { LogoMark } from "@/components/brand/logo";
 import { ALL_CHAPTERS } from "@/content/chapters";
 
 function isActive(pathname: string, href: string): boolean {
@@ -148,9 +148,7 @@ export function Navbar() {
     >
       <div className="mx-auto flex h-14 max-w-[1280px] items-center justify-between gap-3 px-4 sm:px-6">
         <Link href="/" className="group flex shrink-0 items-center gap-2" aria-label="PBOVERSE Beranda">
-          <span className="relative flex h-8 w-8 items-center justify-center overflow-hidden rounded-md bg-[#2E5A6B] text-white transition-transform group-hover:-rotate-3">
-            <GraduationCap className="h-4.5 w-4.5" aria-hidden="true" />
-          </span>
+          <LogoMark className="h-8 w-8 shrink-0 transition-transform group-hover:-rotate-3" />
           <span className="flex flex-col leading-none">
             <span className="text-[0.95rem] font-semibold tracking-tight text-[#24343C]">
               PBOVERSE

@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { ArrowRight, GraduationCap, ShieldCheck, Sparkles } from "lucide-react";
+import { ArrowRight, ShieldCheck, Sparkles } from "lucide-react";
+import { LogoMark } from "@/components/brand/logo";
 
 const FOOTER_LINKS = [
   {
@@ -55,8 +56,8 @@ export function Footer() {
         <div className="grid gap-10 md:grid-cols-[1.4fr_repeat(3,1fr)]">
           <div>
             <div className="flex items-center gap-2">
-              <span className="flex h-8 w-8 items-center justify-center rounded-md bg-[#e0b877] text-[#24343c]">
-                <GraduationCap className="h-4.5 w-4.5" aria-hidden="true" />
+              <span className="flex h-8 w-8 items-center justify-center">
+                <LogoMark className="h-8 w-8 shrink-0 rounded-[8px] shadow-[0_0_0_1px_rgba(255,255,255,0.14)]" />
               </span>
               <span className="flex flex-col leading-none">
                 <span className="text-[0.95rem] font-semibold tracking-tight text-[#f4eddd]">
