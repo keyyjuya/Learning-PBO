@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   ArrowLeft,
   ArrowRight,
@@ -21,11 +22,13 @@ import type { ChapterData } from "@/types/curriculum";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
+import { Select } from "@/components/ui/select";
 import { CodeBlock } from "@/components/code/code-block";
 import { ConceptDiagram } from "@/components/chapter/concept-diagram";
 import { CheckpointRouter } from "@/components/checkpoints/checkpoint-router";
 import { useLearningStore } from "@/stores/useLearningStore";
 import { revealStagger } from "@/lib/motion/anime-helpers";
+import { cn } from "@/lib/utils";
 
 function SourceBadge({ type }: { type: "source-based" | "supplementary" }) {
   return type === "source-based" ? (
@@ -37,14 +40,18 @@ function SourceBadge({ type }: { type: "source-based" | "supplementary" }) {
 
 export function ChapterReader({
   chapter,
+  chapters,
   prev,
   next,
 }: {
   chapter: ChapterData;
+  chapters: ChapterData[];
   prev: ChapterData | null;
   next: ChapterData | null;
 }) {
+  const router = useRouter();
   const contentRef = useRef<HTMLDivElement>(null);
+  const [activeSection, setActiveSection] = useState<string | null>(null);
   const completedChapters = useLearningStore((s) => s.completedChapters);
   const completedCheckpoints = useLearningStore((s) => s.completedCheckpoints);
   const bookmarkedChapters = useLearningStore((s) => s.bookmarkedChapters);
@@ -70,27 +77,51 @@ export function ChapterReader({
     }
   }, [chapter.id]);
 
+  useEffect(() => {
+    const ids = [...chapter.sections.map((section) => section.id), "checkpoint", "ringkasan"];
+    const elements = ids
+      .map((id) => document.getElementById(id))
+      .filter((element): element is HTMLElement => Boolean(element));
+
+    if (elements.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (visible[0]?.target.id) setActiveSection(visible[0].target.id);
+      },
+      { rootMargin: "-96px 0px -62% 0px", threshold: 0 }
+    );
+
+    elements.forEach((element) => observer.observe(element));
+    return () => observer.disconnect();
+  }, [chapter.id, chapter.sections]);
+
+  function tocClass(id: string, emphasis = false) {
+    const active = activeSection === id;
+    return cn(
+      "block rounded-md px-2 py-1.5 text-xs leading-snug transition-colors",
+      active
+        ? "bg-[#F1F6FA] font-medium text-[#315E8A]"
+        : emphasis
+          ? "font-medium text-[#315E8A] hover:bg-[#F1F6FA]"
+          : "text-[#64748B] hover:bg-[#F8FAFC] hover:text-[#315E8A]"
+    );
+  }
+
   const tocLinks = (
     <>
       {chapter.sections.map((section) => (
-        <a
-          key={section.id}
-          href={`#${section.id}`}
-          className="block rounded-md px-2 py-1.5 text-xs leading-snug text-[#64748B] transition-colors hover:bg-[#F8FAFC] hover:text-[#315E8A]"
-        >
+        <a key={section.id} href={`#${section.id}`} className={tocClass(section.id)}>
           {section.title}
         </a>
       ))}
-      <a
-        href="#checkpoint"
-        className="block rounded-md px-2 py-1.5 text-xs font-medium text-[#315E8A] transition-colors hover:bg-[#F1F6FA]"
-      >
+      <a href="#checkpoint" className={tocClass("checkpoint", true)}>
         Checkpoint Interaktif
       </a>
-      <a
-        href="#ringkasan"
-        className="block rounded-md px-2 py-1.5 text-xs text-[#64748B] transition-colors hover:bg-[#F8FAFC] hover:text-[#315E8A]"
-      >
+      <a href="#ringkasan" className={tocClass("ringkasan")}>
         Ringkasan Bab
       </a>
     </>
@@ -122,6 +153,36 @@ export function ChapterReader({
 
         {/* Center: content */}
         <article ref={contentRef} className="order-1 min-w-0 lg:order-2">
+          <div
+            data-reveal
+            className="mb-6 flex flex-col gap-2 rounded-xl border border-[#E5EAF0] bg-white p-3 sm:flex-row sm:items-end sm:justify-between"
+          >
+            <Select
+              id="pindah-bab"
+              label="Pindah bab"
+              hideLabel
+              value={chapter.slug}
+              onChange={(slug) => router.push(`/materi/${slug}`)}
+              options={chapters.map((item) => ({
+                value: item.slug,
+                label: `Bab ${String(item.number).padStart(2, "0")} — ${item.title}`,
+              }))}
+              className="sm:w-[340px]"
+            />
+            <div className="flex flex-wrap gap-2">
+              <Button asChild size="sm" variant="secondary">
+                <Link href={`/latihan/${chapter.slug}`}>
+                  <ClipboardList className="h-3.5 w-3.5" aria-hidden="true" /> Latihan bab ini
+                </Link>
+              </Button>
+              <Button asChild size="sm" variant="ghost">
+                <Link href="/materi">
+                  <ListChecks className="h-3.5 w-3.5" aria-hidden="true" /> Semua materi
+                </Link>
+              </Button>
+            </div>
+          </div>
+
           <header data-reveal className="border-b border-[#E5EAF0] pb-6">
             <div className="flex flex-wrap items-center gap-2">
               <Badge variant="default">Bab {String(chapter.number).padStart(2, "0")}</Badge>

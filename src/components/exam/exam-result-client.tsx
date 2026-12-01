@@ -17,6 +17,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { Alert } from "@/components/ui/alert";
+import { Select } from "@/components/ui/select";
 import { CodeBlock } from "@/components/code/code-block";
 import { QuestionBadges } from "@/components/questions/question-badges";
 import { QuestionSolution } from "@/components/questions/question-solution";
@@ -42,17 +43,35 @@ function describeUserAnswer(
   return "Tidak dijawab";
 }
 
+type ReviewFilter = "all" | "correct" | "incorrect" | "unanswered";
+
 export function ExamResultClient({ resultId }: { resultId: string }) {
   const hasHydrated = useLearningStore((s) => s.hasHydrated);
   const examHistory = useLearningStore((s) => s.examHistory);
   const updateExamSelfRubric = useLearningStore((s) => s.updateExamSelfRubric);
   const [showReview, setShowReview] = useState(true);
+  const [reviewFilter, setReviewFilter] = useState<ReviewFilter>("all");
 
   const result = examHistory.find((r) => r.id === resultId);
   const questions = useMemo(
     () => (result ? getQuestionsByIds(result.questionIds) : []),
     [result]
   );
+
+  const reviewQuestions = useMemo(() => {
+    if (!result) return [];
+    return questions
+      .map((question, index) => ({ question, index }))
+      .filter(({ question }) => {
+        if (reviewFilter === "all") return true;
+        const answer = result.answers[question.id];
+        const answered = describeUserAnswer(question, answer) !== "Tidak dijawab";
+        if (reviewFilter === "unanswered") return !answered;
+        if (!answered || !isObjectiveQuestion(question)) return false;
+        const correct = evaluateObjectiveQuestion(question, answer);
+        return reviewFilter === "correct" ? correct : !correct;
+      });
+  }, [questions, result, reviewFilter]);
 
   const manualScores = useMemo(() => {
     if (!result) return 0;
@@ -225,21 +244,43 @@ export function ExamResultClient({ resultId }: { resultId: string }) {
 
       {/* Review */}
       <section className="mt-10">
-        <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex flex-wrap items-end justify-between gap-3">
           <h2 className="text-lg font-semibold text-[#17212B]">Pembahasan Jawaban</h2>
-          <Button
-            type="button"
-            variant="secondary"
-            size="sm"
-            onClick={() => setShowReview((v) => !v)}
-          >
-            {showReview ? "Sembunyikan pembahasan" : "Tampilkan pembahasan"}
-          </Button>
+          <div className="flex flex-wrap items-end gap-2">
+            {showReview ? (
+              <Select
+                label="Tampilkan"
+                hideLabel
+                value={reviewFilter}
+                onChange={(value) => setReviewFilter(value as ReviewFilter)}
+                options={[
+                  { value: "all", label: "Semua soal" },
+                  { value: "correct", label: "Benar" },
+                  { value: "incorrect", label: "Salah" },
+                  { value: "unanswered", label: "Tidak dijawab" },
+                ]}
+                className="w-[170px]"
+              />
+            ) : null}
+            <Button
+              type="button"
+              variant="secondary"
+              size="sm"
+              onClick={() => setShowReview((v) => !v)}
+            >
+              {showReview ? "Sembunyikan pembahasan" : "Tampilkan pembahasan"}
+            </Button>
+          </div>
         </div>
 
         {showReview ? (
           <div className="mt-4 space-y-4">
-            {questions.map((question, index) => {
+            {reviewQuestions.length === 0 ? (
+              <p className="rounded-lg border border-dashed border-[#E5EAF0] bg-[#F8FAFC] p-8 text-center text-sm text-[#64748B]">
+                Tidak ada soal pada filter ini.
+              </p>
+            ) : null}
+            {reviewQuestions.map(({ question, index }) => {
               const answer = result.answers[question.id];
               const objective = isObjectiveQuestion(question);
               const correct = objective ? correctIds.has(question.id) : undefined;

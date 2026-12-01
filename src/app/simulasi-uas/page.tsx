@@ -4,14 +4,18 @@ import {
   AlertTriangle,
   CheckCircle2,
   ClipboardCheck,
+  Clock,
   FileCode2,
   Info,
   ListChecks,
+  Play,
   Timer,
+  Trophy,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Alert } from "@/components/ui/alert";
+import { Accordion } from "@/components/ui/accordion";
 import { PageHeader } from "@/components/layout/page-header";
 import { ExamStartButton } from "@/components/exam/exam-start-button";
 import {
@@ -27,10 +31,52 @@ export const metadata: Metadata = {
     "Paket simulasi UAS komprehensif 40 soal, 120 menit, mencakup Modul 1–8 dengan penilaian otomatis dan evaluasi rubrik.",
 };
 
+const COMPOSITION_COLORS = ["#315E8A", "#3F6B8F", "#4F827D", "#6E93A8", "#8FAEA6", "#A9BED4"];
+
+const FLOW = [
+  { icon: ClipboardCheck, title: "Baca aturan", description: "Pahami durasi, komposisi, dan cara penilaian." },
+  { icon: Play, title: "Kerjakan", description: "Jawab 40 soal dengan navigasi nomor dan penanda." },
+  { icon: Timer, title: "Kumpulkan", description: "Submit manual atau otomatis saat waktu habis." },
+  { icon: Trophy, title: "Evaluasi", description: "Tinjau skor objektif dan nilai rubrik mandiri." },
+];
+
+const GUIDE_ITEMS = [
+  {
+    id: "timer",
+    title: "Bagaimana timer 120 menit bekerja?",
+    content:
+      "Timer dihitung dari timestamp mulai sesi, bukan hitungan mundur di layar. Artinya waktu tetap akurat meskipun Anda me-refresh halaman atau menutup tab sementara.",
+  },
+  {
+    id: "simpan",
+    title: "Apakah jawaban tersimpan otomatis?",
+    content:
+      "Ya. Setiap perubahan jawaban disimpan ke localStorage browser ini. Anda dapat menekan Simpan & keluar lalu melanjutkan sesi yang sama tanpa kehilangan jawaban.",
+  },
+  {
+    id: "rubrik",
+    title: "Bagaimana soal uraian dan implementasi dinilai?",
+    content:
+      "Soal objektif dinilai otomatis. Soal uraian dan implementasi menampilkan solusi acuan serta rubrik, lalu Anda mengisi nilai mandiri 0 sampai poin maksimal. Skor objektif dan skor rubrik ditampilkan terpisah.",
+  },
+  {
+    id: "integritas",
+    title: "Apakah soal ini naskah resmi UAS?",
+    content:
+      "Bukan. Soal bertanda Latihan Adaptasi UAS disusun dari pola konseptual dokumen referensi untuk keperluan latihan. Ini bukan reproduksi naskah ujian resmi.",
+  },
+  {
+    id: "mulai-ulang",
+    title: "Bisakah saya mengulang simulasi?",
+    content:
+      "Bisa. Setelah submit, hasil tersimpan di riwayat Progres. Anda dapat memulai sesi baru kapan saja; sesi lama tetap tersimpan sebagai riwayat.",
+  },
+];
+
 export default function SimulasiUasPage() {
-  const totalPoints = UAS_QUESTIONS.reduce((sum, q) => sum + q.points, 0);
-  const autoCount = UAS_QUESTIONS.filter((q) =>
-    ["multiple-choice", "predict-output", "find-the-bug", "complete-code"].includes(q.type)
+  const totalPoints = UAS_QUESTIONS.reduce((sum, question) => sum + question.points, 0);
+  const autoCount = UAS_QUESTIONS.filter((question) =>
+    ["multiple-choice", "predict-output", "find-the-bug", "complete-code"].includes(question.type)
   ).length;
 
   return (
@@ -53,65 +99,83 @@ export default function SimulasiUasPage() {
       <div className="mx-auto max-w-[1280px] px-4 py-10 sm:px-6">
         <div className="grid gap-8 lg:grid-cols-[1.5fr_1fr]">
           <div className="space-y-6">
-            <section>
-              <h2 className="text-lg font-semibold text-[#17212B]">Komposisi Paket</h2>
-              <div className="mt-3 overflow-x-auto rounded-lg border border-[#E5EAF0]">
-                <table className="w-full min-w-[420px] border-collapse text-sm">
-                  <thead>
-                    <tr className="bg-[#F8FAFC] text-left">
-                      <th className="border-b border-[#E5EAF0] px-4 py-2.5 font-semibold text-[#17212B]">
-                        Jenis Soal
-                      </th>
-                      <th className="border-b border-[#E5EAF0] px-4 py-2.5 font-semibold text-[#17212B]">
-                        Jumlah
-                      </th>
-                      <th className="border-b border-[#E5EAF0] px-4 py-2.5 font-semibold text-[#17212B]">
-                        Penilaian
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {UAS_COMPREHENSIVE_BLUEPRINT.composition.map((row) => (
-                      <tr key={row.label} className="border-b border-[#EEF2F6] last:border-0">
-                        <td className="px-4 py-2.5 text-[#17212B]">{row.label}</td>
-                        <td className="px-4 py-2.5 font-medium text-[#315E8A]">{row.count}</td>
-                        <td className="px-4 py-2.5 text-[#64748B]">{row.grading}</td>
-                      </tr>
-                    ))}
-                    <tr className="bg-[#F8FAFC]">
-                      <td className="px-4 py-2.5 font-semibold text-[#17212B]">Total</td>
-                      <td className="px-4 py-2.5 font-semibold text-[#17212B]">
-                        {UAS_QUESTIONS.length}
-                      </td>
-                      <td className="px-4 py-2.5 text-[#64748B]">
-                        Durasi {formatDurationMinutes(UAS_SIMULATION_DURATION_SECONDS)}
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
+            <section className="rounded-xl border border-[#E5EAF0] bg-white p-5 shadow-[0_1px_2px_rgba(23,33,43,0.03)]">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h2 className="text-lg font-semibold text-[#17212B]">Komposisi Paket</h2>
+                <span className="text-xs text-[#64748B]">
+                  {UAS_QUESTIONS.length} soal · {formatDurationMinutes(UAS_SIMULATION_DURATION_SECONDS)}
+                </span>
               </div>
-            </section>
 
-            <section>
-              <h2 className="text-lg font-semibold text-[#17212B]">Fitur Simulasi</h2>
-              <ul className="mt-3 grid gap-2.5 sm:grid-cols-2">
-                {[
-                  { icon: Timer, text: "Timer 120 menit berbasis timestamp, tetap akurat saat refresh." },
-                  { icon: ListChecks, text: "Navigasi nomor soal dan ringkasan status jawaban." },
-                  { icon: ClipboardCheck, text: "Tandai soal untuk ditinjau kembali sebelum submit." },
-                  { icon: CheckCircle2, text: "Jawaban tersimpan lokal secara otomatis." },
-                  { icon: FileCode2, text: "Penilaian objektif otomatis + evaluasi rubrik mandiri." },
-                  { icon: Info, text: "Pembahasan dan analisis penguasaan tiap bab setelah submit." },
-                ].map((item) => (
+              <div className="mt-4 flex h-3 w-full overflow-hidden rounded-full">
+                {UAS_COMPREHENSIVE_BLUEPRINT.composition.map((row, index) => (
+                  <span
+                    key={row.label}
+                    className="h-full"
+                    style={{
+                      width: `${(row.count / UAS_QUESTIONS.length) * 100}%`,
+                      backgroundColor: COMPOSITION_COLORS[index % COMPOSITION_COLORS.length],
+                    }}
+                    title={`${row.label}: ${row.count} soal`}
+                  />
+                ))}
+              </div>
+
+              <ul className="mt-4 grid gap-2 sm:grid-cols-2">
+                {UAS_COMPREHENSIVE_BLUEPRINT.composition.map((row, index) => (
                   <li
-                    key={item.text}
-                    className="flex items-start gap-2.5 rounded-lg border border-[#E5EAF0] bg-white p-3.5"
+                    key={row.label}
+                    className="flex items-start gap-2.5 rounded-lg border border-[#EEF2F6] bg-[#F8FAFC] p-3"
                   >
-                    <item.icon className="mt-0.5 h-4 w-4 shrink-0 text-[#315E8A]" aria-hidden="true" />
-                    <span className="text-sm leading-relaxed text-[#475569]">{item.text}</span>
+                    <span
+                      className="mt-0.5 h-2.5 w-2.5 shrink-0 rounded-full"
+                      style={{
+                        backgroundColor: COMPOSITION_COLORS[index % COMPOSITION_COLORS.length],
+                      }}
+                      aria-hidden="true"
+                    />
+                    <div className="min-w-0">
+                      <p className="text-sm font-medium text-[#17212B]">
+                        {row.label}{" "}
+                        <span className="font-mono text-xs text-[#315E8A]">{row.count}</span>
+                      </p>
+                      <p className="text-[11px] text-[#64748B]">{row.grading}</p>
+                    </div>
                   </li>
                 ))}
               </ul>
+            </section>
+
+            <section>
+              <h2 className="text-lg font-semibold text-[#17212B]">Alur Simulasi</h2>
+              <ol className="mt-3 grid gap-2.5 sm:grid-cols-2">
+                {FLOW.map((step, index) => (
+                  <li
+                    key={step.title}
+                    className="flex items-start gap-3 rounded-xl border border-[#E5EAF0] bg-white p-4"
+                  >
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#F1F6FA] text-[#315E8A]">
+                      <step.icon className="h-4 w-4" aria-hidden="true" />
+                    </span>
+                    <div>
+                      <p className="text-sm font-semibold text-[#17212B]">
+                        <span className="mr-1.5 font-mono text-[11px] text-[#94A3B8]">
+                          0{index + 1}
+                        </span>
+                        {step.title}
+                      </p>
+                      <p className="mt-0.5 text-xs leading-relaxed text-[#64748B]">
+                        {step.description}
+                      </p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </section>
+
+            <section>
+              <h2 className="text-lg font-semibold text-[#17212B]">Panduan & Aturan</h2>
+              <Accordion className="mt-3" items={GUIDE_ITEMS} defaultOpenId="timer" />
             </section>
 
             <Alert variant="warning">
@@ -134,11 +198,24 @@ export default function SimulasiUasPage() {
 
           <aside className="space-y-4 lg:sticky lg:top-20 lg:self-start">
             <ExamStartButton />
-            <div className="rounded-lg border border-[#E5EAF0] bg-[#F8FAFC] p-5">
-              <h2 className="text-sm font-semibold text-[#17212B]">Butuh pemanasan?</h2>
-              <p className="mt-1.5 text-sm text-[#64748B]">
-                Latih soal per bab terlebih dahulu, lalu kembali ke simulasi saat sudah siap.
-              </p>
+
+            <div className="rounded-xl border border-[#E5EAF0] bg-white p-5">
+              <h2 className="flex items-center gap-1.5 text-sm font-semibold text-[#17212B]">
+                <ListChecks className="h-4 w-4 text-[#4F827D]" aria-hidden="true" /> Checklist Kesiapan
+              </h2>
+              <ul className="mt-3 space-y-2 text-sm text-[#475569]">
+                {[
+                  "Sudah membaca ringkasan Modul 1–8",
+                  "Sudah mencoba checkpoint tiap bab",
+                  "Sudah berlatih soal per bab",
+                  "Siap mengerjakan 120 menit tanpa distraksi",
+                ].map((item) => (
+                  <li key={item} className="flex items-start gap-2">
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#34765B]" aria-hidden="true" />
+                    <span className="leading-relaxed">{item}</span>
+                  </li>
+                ))}
+              </ul>
               <div className="mt-4 flex flex-col gap-2">
                 <Button asChild variant="secondary" size="sm">
                   <Link href="/latihan">Buka Pusat Latihan</Link>
@@ -147,6 +224,36 @@ export default function SimulasiUasPage() {
                   <Link href="/materi">Baca Materi Modul 1–8</Link>
                 </Button>
               </div>
+            </div>
+
+            <div className="rounded-xl border border-[#D7E2EE] bg-[#F1F6FA] p-5">
+              <h2 className="flex items-center gap-1.5 text-sm font-semibold text-[#17212B]">
+                <Clock className="h-4 w-4 text-[#315E8A]" aria-hidden="true" /> Ringkasan Waktu
+              </h2>
+              <dl className="mt-3 space-y-2 text-sm">
+                <div className="flex items-center justify-between">
+                  <dt className="text-[#64748B]">Total durasi</dt>
+                  <dd className="font-medium text-[#17212B]">120 menit</dd>
+                </div>
+                <div className="flex items-center justify-between">
+                  <dt className="text-[#64748B]">Rata-rata per soal</dt>
+                  <dd className="font-medium text-[#17212B]">±3 menit</dd>
+                </div>
+                <div className="flex items-center justify-between">
+                  <dt className="text-[#64748B]">Soal objektif</dt>
+                  <dd className="font-medium text-[#17212B]">{autoCount} soal</dd>
+                </div>
+                <div className="flex items-center justify-between">
+                  <dt className="text-[#64748B]">Soal rubrik</dt>
+                  <dd className="font-medium text-[#17212B]">
+                    {UAS_QUESTIONS.length - autoCount} soal
+                  </dd>
+                </div>
+              </dl>
+              <p className="mt-3 flex items-start gap-1.5 border-t border-[#D7E2EE] pt-3 text-[11px] leading-relaxed text-[#64748B]">
+                <FileCode2 className="mt-0.5 h-3 w-3 shrink-0" aria-hidden="true" />
+                Soal implementasi tidak dieksekusi otomatis; evaluasi memakai rubrik.
+              </p>
             </div>
           </aside>
         </div>

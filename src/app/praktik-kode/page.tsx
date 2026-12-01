@@ -15,6 +15,7 @@ export default function PraktikKodePage() {
     chapterId: chapter.id,
     chapterNumber: chapter.number,
     chapterTitle: chapter.title,
+    chapterSlug: chapter.slug,
     snippets: chapter.codeExamples.map((example) => ({
       id: example.id,
       title: example.title,

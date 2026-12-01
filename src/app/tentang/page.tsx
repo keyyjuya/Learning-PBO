@@ -4,13 +4,16 @@ import {
   BookOpen,
   Database,
   GraduationCap,
+  Layers,
   Scale,
   ShieldCheck,
   Sparkles,
   Timer,
+  Wrench,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { Accordion } from "@/components/ui/accordion";
 import { PageHeader } from "@/components/layout/page-header";
 import { ALL_CHAPTERS } from "@/content/chapters";
 import { ALL_QUESTIONS } from "@/content/assessments/question-bank";
@@ -21,6 +24,45 @@ export const metadata: Metadata = {
     "Tentang PBOVERSE, sumber materi, integritas konten, arsitektur frontend-only, dan kebijakan data lokal.",
 };
 
+const TECH_STACK = [
+  "Next.js 16",
+  "React 19",
+  "TypeScript",
+  "Tailwind CSS 4",
+  "Radix UI",
+  "Anime.js 4",
+  "Monaco Editor",
+  "Zustand",
+  "Zod",
+];
+
+const FAQ_ITEMS = [
+  {
+    id: "sumber",
+    title: "Bagaimana penanda sumber konten bekerja?",
+    content:
+      "Setiap bagian materi diberi label Berbasis sumber atau Tambahan. Label Berbasis sumber berarti isi dirangkum dari modul PBO asli, sedangkan Tambahan menandai penguatan konsep atau contoh pelengkap yang bukan bagian dari modul.",
+  },
+  {
+    id: "soal",
+    title: "Apa arti label Latihan Adaptasi UAS?",
+    content:
+      "Soal dengan label tersebut disusun dengan mengacu pada karakteristik soal dokumen referensi UAS PBO 2025/2026. Soal bukan naskah resmi ujian dan tidak diklaim sebagai reproduksi soal resmi.",
+  },
+  {
+    id: "runtime",
+    title: "Mengapa tidak ada tombol Run Java?",
+    content:
+      "PBOVERSE adalah aplikasi frontend-only tanpa backend. Menjalankan Java membutuhkan kompilator dan runtime di server. Karena itu halaman Praktik Kode menampilkan mode Code Practice dengan output diharapkan, bukan hasil kompilasi palsu.",
+  },
+  {
+    id: "privasidata",
+    title: "Apakah data saya dikirim ke server?",
+    content:
+      "Tidak. Seluruh progres, jawaban, bookmark, dan preferensi disimpan di localStorage browser perangkat Anda. Ekspor/impor JSON tersedia untuk mencadangkan atau memindahkan data secara manual.",
+  },
+];
+
 export default function TentangPage() {
   return (
     <>
@@ -28,12 +70,19 @@ export default function TentangPage() {
         eyebrow="Tentang"
         title="PBOVERSE — Interactive PBO Learning Platform"
         description="Platform belajar Pemrograman Berorientasi Objek berbasis Java yang menggabungkan rangkuman Modul 1–8, latihan interaktif, praktik kode, dan simulasi UAS."
-      />
+      >
+        <div className="flex flex-wrap items-center gap-2">
+          <Badge variant="default">{ALL_CHAPTERS.length} modul</Badge>
+          <Badge variant="secondary">{ALL_QUESTIONS.length} soal latihan</Badge>
+          <Badge variant="accent">6 jenis checkpoint</Badge>
+          <Badge variant="warm">Frontend-only</Badge>
+        </div>
+      </PageHeader>
 
       <div className="mx-auto max-w-[1280px] px-4 py-10 sm:px-6">
         <div className="grid gap-8 lg:grid-cols-[1.6fr_1fr]">
           <div className="space-y-8">
-            <section>
+            <section className="rounded-xl border border-[#E5EAF0] bg-white p-5 sm:p-6">
               <h2 className="flex items-center gap-2 text-lg font-semibold text-[#17212B]">
                 <GraduationCap className="h-5 w-5 text-[#315E8A]" aria-hidden="true" /> Tujuan
                 Platform
@@ -51,9 +100,22 @@ export default function TentangPage() {
                   berjalan tanpa backend, autentikasi, atau API berbayar.
                 </p>
               </div>
+              <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+                {[
+                  { label: "Modul", value: String(ALL_CHAPTERS.length) },
+                  { label: "Soal", value: String(ALL_QUESTIONS.length) },
+                  { label: "Checkpoint", value: "6 jenis" },
+                  { label: "Durasi UAS", value: "120 mnt" },
+                ].map((stat) => (
+                  <div key={stat.label} className="rounded-lg bg-[#F8FAFC] p-3">
+                    <p className="text-lg font-semibold text-[#315E8A]">{stat.value}</p>
+                    <p className="text-xs text-[#64748B]">{stat.label}</p>
+                  </div>
+                ))}
+              </div>
             </section>
 
-            <section>
+            <section className="rounded-xl border border-[#E5EAF0] bg-white p-5 sm:p-6">
               <h2 className="flex items-center gap-2 text-lg font-semibold text-[#17212B]">
                 <ShieldCheck className="h-5 w-5 text-[#34765B]" aria-hidden="true" /> Integritas
                 Konten
@@ -62,8 +124,8 @@ export default function TentangPage() {
                 <p>
                   Materi pembelajaran disusun dari delapan modul PBO asli. Setiap bagian diberi
                   penanda <Badge variant="success">Berbasis sumber</Badge> atau{" "}
-                  <Badge variant="warm">Tambahan</Badge>. Konten tambahan (misalnya penguatan
-                  konsep atau contoh pelengkap) tidak diklaim sebagai bagian dari modul.
+                  <Badge variant="warm">Tambahan</Badge>. Konten tambahan tidak diklaim sebagai
+                  bagian dari modul.
                 </p>
                 <p>
                   Soal bertanda <Badge variant="accent">Latihan Adaptasi UAS</Badge> disusun dengan
@@ -72,7 +134,7 @@ export default function TentangPage() {
                 </p>
                 <p>
                   PBOVERSE tidak menampilkan hasil kompilasi Java palsu. Editor pada halaman{" "}
-                  <Link href="/praktik-kode" className="text-[#315E8A] underline">
+                  <Link href="/praktik-kode" className="font-medium text-[#315E8A] underline underline-offset-2">
                     Praktik Kode
                   </Link>{" "}
                   adalah mode latihan menulis kode, bukan runtime Java.
@@ -80,14 +142,17 @@ export default function TentangPage() {
               </div>
             </section>
 
-            <section>
+            <section className="rounded-xl border border-[#E5EAF0] bg-white p-5 sm:p-6">
               <h2 className="flex items-center gap-2 text-lg font-semibold text-[#17212B]">
                 <Database className="h-5 w-5 text-[#4F827D]" aria-hidden="true" /> Data & Privasi
               </h2>
               <div className="mt-3 space-y-3 text-sm leading-relaxed text-[#475569]">
                 <p>
                   Semua progres — bab selesai, checkpoint, latihan, bookmark, riwayat simulasi, dan
-                  preferensi — disimpan di <code className="rounded border border-[#E5EAF0] bg-[#F8FAFC] px-1 py-0.5 font-mono text-xs">localStorage</code>{" "}
+                  preferensi — disimpan di{" "}
+                  <code className="rounded border border-[#E5EAF0] bg-[#F8FAFC] px-1 py-0.5 font-mono text-xs">
+                    localStorage
+                  </code>{" "}
                   browser Anda. Tidak ada data yang dikirim ke server, karena aplikasi ini
                   frontend-only.
                 </p>
@@ -95,7 +160,7 @@ export default function TentangPage() {
                   Konsekuensinya: progres tidak otomatis berpindah antarperangkat, dan menghapus
                   data situs di browser akan menghapus progres. Gunakan fitur ekspor/impor JSON di
                   halaman{" "}
-                  <Link href="/progres" className="text-[#315E8A] underline">
+                  <Link href="/progres" className="font-medium text-[#315E8A] underline underline-offset-2">
                     Progres
                   </Link>{" "}
                   untuk mencadangkan data.
@@ -103,7 +168,7 @@ export default function TentangPage() {
               </div>
             </section>
 
-            <section>
+            <section className="rounded-xl border border-[#E5EAF0] bg-white p-5 sm:p-6">
               <h2 className="flex items-center gap-2 text-lg font-semibold text-[#17212B]">
                 <Scale className="h-5 w-5 text-[#A66A2C]" aria-hidden="true" /> Catatan Penilaian
               </h2>
@@ -119,12 +184,39 @@ export default function TentangPage() {
                 </p>
               </div>
             </section>
+
+            <section className="rounded-xl border border-[#E5EAF0] bg-white p-5 sm:p-6">
+              <h2 className="flex items-center gap-2 text-lg font-semibold text-[#17212B]">
+                <Wrench className="h-5 w-5 text-[#315E8A]" aria-hidden="true" /> Teknologi
+              </h2>
+              <p className="mt-2 text-sm leading-relaxed text-[#475569]">
+                Dibangun sebagai aplikasi statis/SSG tanpa backend. Berikut tumpukan teknologi
+                utama:
+              </p>
+              <div className="mt-3 flex flex-wrap gap-1.5">
+                {TECH_STACK.map((tech) => (
+                  <span
+                    key={tech}
+                    className="rounded-full border border-[#E5EAF0] bg-[#F8FAFC] px-2.5 py-1 text-xs font-medium text-[#475569]"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
+            </section>
+
+            <section>
+              <h2 className="flex items-center gap-2 text-lg font-semibold text-[#17212B]">
+                <Sparkles className="h-5 w-5 text-[#4F827D]" aria-hidden="true" /> Pertanyaan Umum
+              </h2>
+              <Accordion className="mt-3" items={FAQ_ITEMS} defaultOpenId="sumber" />
+            </section>
           </div>
 
           <aside className="space-y-4 lg:sticky lg:top-20 lg:self-start">
-            <div className="rounded-lg border border-[#E5EAF0] bg-white p-5">
+            <div className="rounded-xl border border-[#E5EAF0] bg-white p-5">
               <h2 className="flex items-center gap-2 text-sm font-semibold text-[#17212B]">
-                <Sparkles className="h-4 w-4 text-[#315E8A]" aria-hidden="true" /> Ringkasan
+                <Layers className="h-4 w-4 text-[#315E8A]" aria-hidden="true" /> Ringkasan
               </h2>
               <dl className="mt-3 space-y-2 text-sm">
                 {[
@@ -143,15 +235,24 @@ export default function TentangPage() {
               </dl>
             </div>
 
-            <div className="rounded-lg border border-[#E5EAF0] bg-[#F8FAFC] p-5">
+            <div className="rounded-xl border border-[#E5EAF0] bg-[#F8FAFC] p-5">
               <h2 className="flex items-center gap-2 text-sm font-semibold text-[#17212B]">
                 <BookOpen className="h-4 w-4 text-[#315E8A]" aria-hidden="true" /> Mulai dari mana?
               </h2>
               <ol className="mt-3 space-y-2 text-sm text-[#475569]">
-                <li>1. Baca ringkasan tiap modul.</li>
-                <li>2. Selesaikan checkpoint interaktif.</li>
-                <li>3. Latih soal per bab.</li>
-                <li>4. Uji kesiapan lewat simulasi UAS.</li>
+                {[
+                  "Baca ringkasan tiap modul.",
+                  "Selesaikan checkpoint interaktif.",
+                  "Latih soal per bab.",
+                  "Uji kesiapan lewat simulasi UAS.",
+                ].map((step, index) => (
+                  <li key={step} className="flex gap-2">
+                    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-white text-[11px] font-semibold text-[#315E8A]">
+                      {index + 1}
+                    </span>
+                    <span className="leading-relaxed">{step}</span>
+                  </li>
+                ))}
               </ol>
               <div className="mt-4 flex flex-col gap-2">
                 <Button asChild size="sm">
@@ -163,6 +264,16 @@ export default function TentangPage() {
                   </Link>
                 </Button>
               </div>
+            </div>
+
+            <div className="rounded-xl border border-[#D7E2EE] bg-[#F1F6FA] p-5">
+              <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#315E8A]">
+                <Sparkles className="h-3.5 w-3.5" aria-hidden="true" /> Prinsip
+              </p>
+              <p className="mt-2 text-sm leading-relaxed text-[#475569]">
+                White-first, tenang, dan fokus pada materi. Animasi dipakai seperlunya dan
+                menghormati preferensi reduced-motion.
+              </p>
             </div>
           </aside>
         </div>

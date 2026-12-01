@@ -17,6 +17,7 @@ import type { ExamAnswerRecord, QuestionItem } from "@/types/curriculum";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
+import { Select } from "@/components/ui/select";
 import {
   Dialog,
   DialogContent,
@@ -314,7 +315,23 @@ export function ExamSimulationClient({ questions }: { questions: QuestionItem[] 
             <p className="text-xs font-semibold uppercase tracking-wide text-[#64748B]">
               Navigasi Soal
             </p>
-            <div className="mt-3 grid grid-cols-6 gap-1.5 lg:grid-cols-5">
+            <Select
+              label="Lompat ke soal"
+              hideLabel
+              value={String(currentIndex)}
+              onChange={(value) => setExamCurrentIndex(Number(value))}
+              options={sessionQuestions.map((q, index) => {
+                const answered = hasContent(session.answers[q.id]);
+                const flagged = session.answers[q.id]?.flagged;
+                const status = flagged ? "ditandai" : answered ? "terjawab" : "belum";
+                return {
+                  value: String(index),
+                  label: `Soal ${index + 1} — ${status}`,
+                };
+              })}
+              className="mt-3"
+            />
+            <div className="mt-2 grid grid-cols-6 gap-1.5 lg:grid-cols-5">
               {sessionQuestions.map((q, index) => {
                 const answered = hasContent(session.answers[q.id]);
                 const flagged = session.answers[q.id]?.flagged;

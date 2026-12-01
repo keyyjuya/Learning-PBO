@@ -3,6 +3,9 @@ import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
+import { ScrollProgress } from "@/components/layout/scroll-progress";
+import { RouteTransition } from "@/components/layout/route-transition";
+import { BackToTop } from "@/components/layout/back-to-top";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -47,11 +50,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           Lompat ke konten utama
         </a>
+        <ScrollProgress />
         <Navbar />
         <main id="konten-utama" className="flex-1">
-          {children}
+          <RouteTransition>{children}</RouteTransition>
         </main>
         <Footer />
+        <BackToTop />
       </body>
     </html>
   );

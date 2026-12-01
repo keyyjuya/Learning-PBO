@@ -34,5 +34,5 @@ export default async function ChapterPage({
   const prev = index > 0 ? ALL_CHAPTERS[index - 1] : null;
   const next = index < ALL_CHAPTERS.length - 1 ? ALL_CHAPTERS[index + 1] : null;
 
-  return <ChapterReader chapter={chapter} prev={prev} next={next} />;
+  return <ChapterReader chapter={chapter} chapters={ALL_CHAPTERS} prev={prev} next={next} />;
 }
