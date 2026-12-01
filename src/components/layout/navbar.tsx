@@ -5,12 +5,8 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import {
   ArrowRight,
-  BarChart3,
   ChevronDown,
   Code2,
-  Compass,
-  History,
-  LayoutDashboard,
   ListChecks,
   Menu,
   Play,
@@ -19,7 +15,6 @@ import {
   X,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { Button } from "@/components/ui/button";
 import { Dropdown } from "@/components/ui/dropdown";
 import { QuickSearch } from "@/components/layout/quick-search";
 import { LogoMark } from "@/components/brand/logo";
@@ -107,15 +102,6 @@ const MOBILE_SECTIONS = [
     links: [
       { href: "/simulasi-uas", label: "Ikhtisar paket simulasi" },
       { href: "/simulasi-uas/mulai", label: "Mulai simulasi 120 menit" },
-      { href: "/progres", label: "Riwayat & analisis hasil" },
-    ],
-  },
-  {
-    id: "progres",
-    label: "Progres",
-    links: [
-      { href: "/progres", label: "Progres belajar" },
-      { href: "/dashboard", label: "Dashboard" },
     ],
   },
 ];
@@ -138,7 +124,7 @@ export function Navbar() {
   const materiActive = isActive(pathname, "/materi");
   const latihanActive = isActive(pathname, "/latihan") || isActive(pathname, "/praktik-kode");
   const uasActive = isActive(pathname, "/simulasi-uas");
-  const progresActive = isActive(pathname, "/progres") || isActive(pathname, "/dashboard");
+  const progresActive = isActive(pathname, "/progres");
 
   return (
     <header
@@ -298,13 +284,6 @@ export function Navbar() {
                   icon={Play}
                   onNavigate={close}
                 />
-                <PanelLink
-                  href="/progres"
-                  title="Riwayat & analisis"
-                  description="Lihat skor objektif dan evaluasi rubrik."
-                  icon={History}
-                  onNavigate={close}
-                />
                 <div className="mx-1 mt-1 rounded-lg border border-[#D8D0BE] bg-[#E9EFE8] p-3">
                   <p className="flex items-center gap-1.5 text-[11px] font-semibold text-[#2E5A6B]">
                     <Sparkles className="h-3 w-3" aria-hidden="true" /> Tips
@@ -317,51 +296,17 @@ export function Navbar() {
             )}
           </Dropdown>
 
-          <Dropdown
-            label="Progres"
-            ariaLabel="Menu progres"
-            panelLabel="Progres dan dashboard"
-            panelClassName="w-[min(92vw,300px)]"
-            triggerClassName={cn(progresActive && "bg-[#E9EFE8] text-[#2E5A6B]")}
-          >
-            {(close) => (
-              <div>
-                <PanelLink
-                  href="/progres"
-                  title="Progres Belajar"
-                  description="Statistik bab, latihan, dan riwayat simulasi."
-                  icon={BarChart3}
-                  onNavigate={close}
-                />
-                <PanelLink
-                  href="/dashboard"
-                  title="Dashboard"
-                  description="Lanjutkan bab terakhir dan rekomendasi."
-                  icon={LayoutDashboard}
-                  onNavigate={close}
-                />
-                <PanelLink
-                  href="/progres"
-                  title="Kelola data lokal"
-                  description="Ekspor, impor, dan reset progres."
-                  icon={Compass}
-                  onNavigate={close}
-                />
-              </div>
-            )}
-          </Dropdown>
-
           <Link
-            href="/tentang"
-            aria-current={isActive(pathname, "/tentang") ? "page" : undefined}
+            href="/progres"
+            aria-current={progresActive ? "page" : undefined}
             className={cn(
               "rounded-md px-3 py-1.5 text-sm font-medium transition-colors",
-              isActive(pathname, "/tentang")
+              progresActive
                 ? "bg-[#E9EFE8] text-[#2E5A6B]"
                 : "text-[#6D6656] hover:bg-[#F4EEDF] hover:text-[#24343C]"
             )}
           >
-            Tentang
+            Progres
           </Link>
         </nav>
 
@@ -369,12 +314,6 @@ export function Navbar() {
           <div className="hidden lg:block">
             <QuickSearch variant="desktop" />
           </div>
-          <Button asChild size="sm" className="hidden md:inline-flex">
-            <Link href="/dashboard">
-              <LayoutDashboard className="h-3.5 w-3.5" aria-hidden="true" />
-              Dashboard
-            </Link>
-          </Button>
           <div className="lg:hidden">
             <QuickSearch variant="mobile" />
           </div>
@@ -416,8 +355,7 @@ export function Navbar() {
               (section.id === "materi" && isActive(pathname, "/materi")) ||
               (section.id === "latihan" &&
                 (isActive(pathname, "/latihan") || isActive(pathname, "/praktik-kode"))) ||
-              (section.id === "simulasi" && isActive(pathname, "/simulasi-uas")) ||
-              (section.id === "progres" && (isActive(pathname, "/progres") || isActive(pathname, "/dashboard")));
+              (section.id === "simulasi" && isActive(pathname, "/simulasi-uas"));
             return (
               <div key={section.id}>
                 <button
@@ -460,24 +398,16 @@ export function Navbar() {
           })}
 
           <Link
-            href="/tentang"
+            href="/progres"
             onClick={() => setOpen(false)}
             className={cn(
               "block rounded-md px-3 py-2 text-sm font-medium",
-              isActive(pathname, "/tentang")
+              progresActive
                 ? "bg-[#E9EFE8] text-[#2E5A6B]"
                 : "text-[#24343C] hover:bg-[#F4EEDF]"
             )}
           >
-            Tentang
-          </Link>
-
-          <Link
-            href="/dashboard"
-            onClick={() => setOpen(false)}
-            className="mt-2 flex items-center justify-center gap-2 rounded-md bg-[#2E5A6B] px-3 py-2.5 text-center text-sm font-medium text-white"
-          >
-            <LayoutDashboard className="h-4 w-4" aria-hidden="true" /> Buka Dashboard
+            Progres
           </Link>
         </nav>
       ) : null}

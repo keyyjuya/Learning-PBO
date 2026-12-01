@@ -9,8 +9,6 @@ import {
   BookOpen,
   Code2,
   GraduationCap,
-  Info,
-  LayoutDashboard,
   Search,
   Timer,
 } from "lucide-react";
@@ -20,13 +18,11 @@ import { cn } from "@/lib/utils";
 
 const PAGES = [
   { href: "/", label: "Beranda", icon: GraduationCap, keywords: "home awal" },
-  { href: "/dashboard", label: "Dashboard belajar", icon: LayoutDashboard, keywords: "ringkasan" },
   { href: "/materi", label: "Materi Modul 1–8", icon: BookOpen, keywords: "bab modul belajar" },
   { href: "/latihan", label: "Pusat Latihan Soal", icon: BookOpen, keywords: "soal quiz latihan" },
   { href: "/praktik-kode", label: "Praktik Kode Java", icon: Code2, keywords: "monaco editor kode" },
   { href: "/simulasi-uas", label: "Simulasi UAS", icon: Timer, keywords: "ujian uas 120 menit" },
   { href: "/progres", label: "Progres Belajar", icon: BarChart3, keywords: "statistik riwayat" },
-  { href: "/tentang", label: "Tentang PBOVERSE", icon: Info, keywords: "info privasi sumber" },
 ];
 
 interface QuickSearchProps {

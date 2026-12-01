@@ -9,6 +9,7 @@ import {
   BookOpen,
   CheckCircle2,
   ClipboardList,
+  Compass,
   Database,
   FileText,
   History,
@@ -21,7 +22,7 @@ import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { Select } from "@/components/ui/select";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { ALL_CHAPTERS } from "@/content/chapters";
+import { ALL_CHAPTERS, getChapterBySlug } from "@/content/chapters";
 import { useLearningStore } from "@/stores/useLearningStore";
 import { ExportImportControls } from "@/components/progress/export-import-controls";
 
@@ -36,6 +37,7 @@ export function ProgressDashboardClient() {
   const hasHydrated = useLearningStore((s) => s.hasHydrated);
   const completedChapters = useLearningStore((s) => s.completedChapters);
   const completedCheckpoints = useLearningStore((s) => s.completedCheckpoints);
+  const lastVisitedChapter = useLearningStore((s) => s.lastVisitedChapter);
   const practiceAttempts = useLearningStore((s) => s.practiceAttempts);
   const bookmarkedChapters = useLearningStore((s) => s.bookmarkedChapters);
   const bookmarkedQuestions = useLearningStore((s) => s.bookmarkedQuestions);
@@ -86,6 +88,11 @@ export function ProgressDashboardClient() {
     return copy.sort((a, b) => b.submittedAt - a.submittedAt);
   }, [examHistory, historySort]);
 
+  const lastChapter = lastVisitedChapter ? getChapterBySlug(lastVisitedChapter) : undefined;
+  const nextChapter =
+    ALL_CHAPTERS.find((chapter) => !completedChapters.includes(chapter.id)) ?? ALL_CHAPTERS[0];
+  const continueChapter = lastChapter ?? nextChapter;
+
   if (!hasHydrated) {
     return (
       <div className="py-12 text-center text-sm text-[#6D6656]">Memuat progres belajar...</div>
@@ -94,6 +101,38 @@ export function ProgressDashboardClient() {
 
   return (
     <div className="space-y-6">
+      {/* Continue learning */}
+      <section className="relative overflow-hidden rounded-2xl border border-[#D8D0BE] bg-[#E9EFE8] p-6 sm:p-7">
+        <div className="pointer-events-none absolute inset-0 hero-glow" aria-hidden="true" />
+        <div className="relative flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#2E5A6B]">
+              <Compass className="h-3.5 w-3.5" aria-hidden="true" /> Lanjutkan Belajar
+            </p>
+            <h2 className="mt-2 text-xl font-semibold tracking-tight text-[#24343C]">
+              Modul {continueChapter.number} — {continueChapter.title}
+            </h2>
+            <p className="mt-1.5 max-w-xl text-sm leading-relaxed text-[#4A5560]">
+              {lastChapter
+                ? "Lanjutkan membaca bab terakhir atau uji pemahaman lewat latihannya."
+                : "Bab yang cocok untuk Anda mulai berikutnya."}
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <Button asChild>
+              <Link href={`/materi/${continueChapter.slug}`}>
+                <BookOpen className="h-4 w-4" aria-hidden="true" />
+                {lastChapter ? "Lanjutkan Membaca" : "Mulai Bab Ini"}
+              </Link>
+            </Button>
+            <Button asChild variant="secondary">
+              <Link href={`/latihan/${continueChapter.slug}`}>
+                <ClipboardList className="h-4 w-4" aria-hidden="true" /> Latihan Bab
+              </Link>
+            </Button>
+          </div>
+        </div>
+      </section>
       {/* Overview stats */}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {[

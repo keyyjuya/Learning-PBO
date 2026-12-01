@@ -56,10 +56,9 @@
 | `/simulasi-uas` | Ringkasan paket, komposisi soal, dan tombol mulai/lanjutkan. |
 | `/simulasi-uas/mulai` | Sesi simulasi 120 menit dengan timer, navigasi, tandai, dan submit. |
 | `/hasil?id=<id>` | Hasil simulasi, analisis per bab, rubrik, dan pembahasan. |
-| `/progres` | Progres, area lemah, riwayat, ekspor/impor, dan reset. |
-| `/tentang` | Tujuan, integritas konten, privasi data, dan catatan penilaian. |
+| `/progres` | Lanjutkan belajar, progres, area lemah, riwayat, ekspor/impor/reset. |
 
-Navigasi utama: **Beranda · Materi · Latihan · Simulasi UAS · Progres · Tentang**.
+Navigasi utama: **Beranda · Materi · Latihan · Simulasi UAS · Progres**.
 
 ---
 
@@ -140,8 +139,8 @@ src/
 │   ├── home/               # ModulePath, CodeDemo, SampleQuestion
 │   ├── layout/             # Navbar, Footer, PageHeader, MotionReveal
 │   ├── practice/           # Pusat Latihan
-│   ├── progress/           # Dashboard, progres, ekspor/impor
-│   ├── questions/          # Form jawaban, badge, dan solusi
+│   ├── progress/           # Progres belajar dan ekspor/impor
+│   ├── questions/          # Form jawaban, badge, solusi
 │   └── ui/                 # Komponen dasar bergaya shadcn/ui
 ├── content/
 │   ├── chapters/           # chapter-01 sampai chapter-08

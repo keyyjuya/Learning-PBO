@@ -19,13 +19,6 @@ const FOOTER_LINKS = [
       { href: "/progres", label: "Progres Belajar" },
     ],
   },
-  {
-    title: "Informasi",
-    links: [
-      { href: "/dashboard", label: "Dashboard" },
-      { href: "/tentang", label: "Tentang PBOVERSE" },
-    ],
-  },
 ];
 
 export function Footer() {
@@ -46,14 +39,14 @@ export function Footer() {
             </p>
           </div>
           <Link
-            href="/dashboard"
+            href="/progres"
             className="inline-flex items-center gap-1.5 rounded-md bg-[#e0b877] px-4 py-2 text-sm font-semibold text-[#24343c] transition-colors hover:bg-[#f0d29a]"
           >
-            Buka Dashboard <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            Lihat Progres <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
           </Link>
         </div>
 
-        <div className="grid gap-10 md:grid-cols-[1.4fr_repeat(3,1fr)]">
+        <div className="grid gap-10 md:grid-cols-[1.4fr_repeat(2,1fr)]">
           <div>
             <div className="flex items-center gap-2">
               <span className="flex h-8 w-8 items-center justify-center">
