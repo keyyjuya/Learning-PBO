@@ -135,7 +135,8 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const materiActive = isActive(pathname, "/materi") || isActive(pathname, "/latihan") || isActive(pathname, "/praktik-kode");
+  const materiActive = isActive(pathname, "/materi");
+  const latihanActive = isActive(pathname, "/latihan") || isActive(pathname, "/praktik-kode");
   const uasActive = isActive(pathname, "/simulasi-uas");
   const progresActive = isActive(pathname, "/progres") || isActive(pathname, "/dashboard");
 
@@ -233,7 +234,7 @@ export function Navbar() {
             ariaLabel="Menu latihan"
             panelLabel="Latihan soal"
             panelClassName="w-[min(92vw,520px)]"
-            triggerClassName={cn(isActive(pathname, "/latihan") && "bg-[#E9EFE8] text-[#2E5A6B]")}
+            triggerClassName={cn(latihanActive && "bg-[#E9EFE8] text-[#2E5A6B]")}
           >
             {(close) => (
               <div>
@@ -412,8 +413,9 @@ export function Navbar() {
           {MOBILE_SECTIONS.map((section) => {
             const expanded = mobileSection === section.id;
             const active =
-              (section.id === "materi" && (isActive(pathname, "/materi") || isActive(pathname, "/praktik-kode"))) ||
-              (section.id === "latihan" && isActive(pathname, "/latihan")) ||
+              (section.id === "materi" && isActive(pathname, "/materi")) ||
+              (section.id === "latihan" &&
+                (isActive(pathname, "/latihan") || isActive(pathname, "/praktik-kode"))) ||
               (section.id === "simulasi" && isActive(pathname, "/simulasi-uas")) ||
               (section.id === "progres" && (isActive(pathname, "/progres") || isActive(pathname, "/dashboard")));
             return (
