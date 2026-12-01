@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { RotateCcw, Send, Shuffle } from "lucide-react";
 import type { MatchConceptCheckpoint } from "@/types/curriculum";
 import { Button } from "@/components/ui/button";
+import { Select } from "@/components/ui/select";
 import { useLearningStore } from "@/stores/useLearningStore";
 import { CheckpointShell, type CheckpointFeedback } from "./checkpoint-shell";
 
@@ -82,24 +83,17 @@ export function MatchConceptCheckpointWidget({
             className="grid items-center gap-2 rounded-md border border-[#E5EAF0] bg-white p-3 sm:grid-cols-[1fr_1fr]"
           >
             <span className="text-sm font-medium text-[#17212B]">{pair.left}</span>
-            <label className="sr-only" htmlFor={`${checkpoint.id}-${pair.id}`}>
-              Pasangan untuk {pair.left}
-            </label>
-            <select
+            <Select
               id={`${checkpoint.id}-${pair.id}`}
+              label={`Pasangan untuk ${pair.left}`}
+              hideLabel
               value={values[pair.id] ?? ""}
-              onChange={(event) =>
-                setValues((prev) => ({ ...prev, [pair.id]: event.target.value }))
-              }
-              className="w-full rounded-md border border-[#E5EAF0] bg-white px-3 py-2 text-sm text-[#17212B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#315E8A]"
-            >
-              <option value="">— Pilih definisi —</option>
-              {rightOptions.map((right) => (
-                <option key={right} value={right}>
-                  {right}
-                </option>
-              ))}
-            </select>
+              onChange={(value) => setValues((prev) => ({ ...prev, [pair.id]: value }))}
+              options={[
+                { value: "", label: "— Pilih definisi —" },
+                ...rightOptions.map((right) => ({ value: right, label: right })),
+              ]}
+            />
           </li>
         ))}
       </ul>

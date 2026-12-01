@@ -341,30 +341,23 @@ export function ExamResultClient() {
 
                   {!objective ? (
                     <div className="mt-3 flex flex-wrap items-center gap-3 rounded-md border border-[#ECD9C4] bg-[#FDF7F0] px-3 py-2.5">
-                      <label
-                        htmlFor={`self-score-${question.id}`}
-                        className="text-xs font-medium text-[#7A4E1E]"
-                      >
+                      <span className="text-xs font-medium text-[#7A4E1E]">
                         Nilai mandiri berbasis rubrik (0–{question.points})
-                      </label>
-                      <select
+                      </span>
+                      <Select
                         id={`self-score-${question.id}`}
-                        value={answer?.selfRubricScore ?? 0}
-                        onChange={(event) =>
-                          updateExamSelfRubric(
-                            result.id,
-                            question.id,
-                            Number(event.target.value)
-                          )
+                        label="Nilai mandiri"
+                        hideLabel
+                        value={String(answer?.selfRubricScore ?? 0)}
+                        onChange={(value) =>
+                          updateExamSelfRubric(result.id, question.id, Number(value))
                         }
-                        className="rounded-md border border-[#E5EAF0] bg-white px-2 py-1 text-xs text-[#17212B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#315E8A]"
-                      >
-                        {Array.from({ length: question.points + 1 }, (_, i) => (
-                          <option key={i} value={i}>
-                            {i}
-                          </option>
-                        ))}
-                      </select>
+                        options={Array.from({ length: question.points + 1 }, (_, i) => ({
+                          value: String(i),
+                          label: String(i),
+                        }))}
+                        className="w-24"
+                      />
                       <span className="text-xs text-[#7A4E1E]">
                         Tersimpan: {answer?.selfRubricScore ?? 0} poin
                       </span>
