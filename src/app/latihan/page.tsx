@@ -15,7 +15,7 @@ export default function LatihanPage() {
       <PageHeader
         eyebrow="Latihan"
         title="Pusat Latihan Soal"
-        description="Pilih bab, jenis soal, dan tingkat kesulitan. Setiap soal menyertakan kunci jawaban, pembahasan, dan referensi materi. Soal bertanda 'Latihan Adaptasi UAS' disusun dari pola dokumen referensi UAS."
+        description="Pilih bab dan jenis soal. Setiap soal punya pembahasan singkat."
       />
       <div className="mx-auto max-w-[1280px] px-4 py-10 sm:px-6">
         <PracticeCenterClient questions={ALL_QUESTIONS} />

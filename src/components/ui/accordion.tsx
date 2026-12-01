@@ -29,9 +29,9 @@ export function Accordion({ items, className, defaultOpenId, tone = "default" }:
             key={item.id}
             className={cn(
               "overflow-hidden rounded-lg border transition-colors",
-              tone === "default" && "border-[#E5EAF0] bg-white",
-              tone === "plain" && "border-[#E5EAF0] bg-[#F8FAFC]",
-              open && "border-[#CBD5E1]"
+              tone === "default" && "border-[#E6DDCA] bg-[#FFFCF4]",
+              tone === "plain" && "border-[#E6DDCA] bg-[#F4EEDF]",
+              open && "border-[#CBBFA8]"
             )}
           >
             <h3>
@@ -40,13 +40,13 @@ export function Accordion({ items, className, defaultOpenId, tone = "default" }:
                 aria-expanded={open}
                 aria-controls={`accordion-panel-${item.id}`}
                 onClick={() => setOpenId(open ? null : item.id)}
-                className="flex w-full cursor-pointer items-center justify-between gap-4 px-4 py-3.5 text-left text-sm font-medium text-[#17212B] transition-colors hover:bg-[#F8FAFC] sm:px-5"
+                className="flex w-full cursor-pointer items-center justify-between gap-4 px-4 py-3.5 text-left text-sm font-medium text-[#24343C] transition-colors hover:bg-[#F4EEDF] sm:px-5"
               >
                 <span>{item.title}</span>
                 <ChevronDown
                   className={cn(
-                    "h-4 w-4 shrink-0 text-[#64748B] transition-transform duration-200",
-                    open && "rotate-180 text-[#315E8A]"
+                    "h-4 w-4 shrink-0 text-[#6D6656] transition-transform duration-200",
+                    open && "rotate-180 text-[#2E5A6B]"
                   )}
                   aria-hidden="true"
                 />
@@ -58,7 +58,7 @@ export function Accordion({ items, className, defaultOpenId, tone = "default" }:
               style={{ gridTemplateRows: open ? "1fr" : "0fr" }}
             >
               <div className="overflow-hidden">
-                <div className="border-t border-[#EEF2F6] px-4 py-3.5 text-sm leading-relaxed text-[#475569] sm:px-5">
+                <div className="border-t border-[#EFE7D6] px-4 py-3.5 text-sm leading-relaxed text-[#4A5560] sm:px-5">
                   {item.content}
                 </div>
               </div>

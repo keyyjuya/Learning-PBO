@@ -82,12 +82,12 @@ export default function TentangPage() {
       <div className="mx-auto max-w-[1280px] px-4 py-10 sm:px-6">
         <div className="grid gap-8 lg:grid-cols-[1.6fr_1fr]">
           <div className="space-y-8">
-            <section className="rounded-xl border border-[#E5EAF0] bg-white p-5 sm:p-6">
-              <h2 className="flex items-center gap-2 text-lg font-semibold text-[#17212B]">
-                <GraduationCap className="h-5 w-5 text-[#315E8A]" aria-hidden="true" /> Tujuan
+            <section className="rounded-xl border border-[#E6DDCA] bg-[#FFFCF4] p-5 sm:p-6">
+              <h2 className="flex items-center gap-2 text-lg font-semibold text-[#24343C]">
+                <GraduationCap className="h-5 w-5 text-[#2E5A6B]" aria-hidden="true" /> Tujuan
                 Platform
               </h2>
-              <div className="mt-3 space-y-3 text-sm leading-relaxed text-[#475569]">
+              <div className="mt-3 space-y-3 text-sm leading-relaxed text-[#4A5560]">
                 <p>
                   PBOVERSE membantu praktikan dan mahasiswa memahami kembali materi PBO Modul 1–8
                   sekaligus mempersiapkan UAS. Alih-alih hanya membaca ulang PDF, Anda dapat
@@ -107,20 +107,20 @@ export default function TentangPage() {
                   { label: "Checkpoint", value: "6 jenis" },
                   { label: "Durasi UAS", value: "120 mnt" },
                 ].map((stat) => (
-                  <div key={stat.label} className="rounded-lg bg-[#F8FAFC] p-3">
-                    <p className="text-lg font-semibold text-[#315E8A]">{stat.value}</p>
-                    <p className="text-xs text-[#64748B]">{stat.label}</p>
+                  <div key={stat.label} className="rounded-lg bg-[#F4EEDF] p-3">
+                    <p className="text-lg font-semibold text-[#2E5A6B]">{stat.value}</p>
+                    <p className="text-xs text-[#6D6656]">{stat.label}</p>
                   </div>
                 ))}
               </div>
             </section>
 
-            <section className="rounded-xl border border-[#E5EAF0] bg-white p-5 sm:p-6">
-              <h2 className="flex items-center gap-2 text-lg font-semibold text-[#17212B]">
-                <ShieldCheck className="h-5 w-5 text-[#34765B]" aria-hidden="true" /> Integritas
+            <section className="rounded-xl border border-[#E6DDCA] bg-[#FFFCF4] p-5 sm:p-6">
+              <h2 className="flex items-center gap-2 text-lg font-semibold text-[#24343C]">
+                <ShieldCheck className="h-5 w-5 text-[#3F7A5E]" aria-hidden="true" /> Integritas
                 Konten
               </h2>
-              <div className="mt-3 space-y-3 text-sm leading-relaxed text-[#475569]">
+              <div className="mt-3 space-y-3 text-sm leading-relaxed text-[#4A5560]">
                 <p>
                   Materi pembelajaran disusun dari delapan modul PBO asli. Setiap bagian diberi
                   penanda <Badge variant="success">Berbasis sumber</Badge> atau{" "}
@@ -134,7 +134,7 @@ export default function TentangPage() {
                 </p>
                 <p>
                   PBOVERSE tidak menampilkan hasil kompilasi Java palsu. Editor pada halaman{" "}
-                  <Link href="/praktik-kode" className="font-medium text-[#315E8A] underline underline-offset-2">
+                  <Link href="/praktik-kode" className="font-medium text-[#2E5A6B] underline underline-offset-2">
                     Praktik Kode
                   </Link>{" "}
                   adalah mode latihan menulis kode, bukan runtime Java.
@@ -142,15 +142,15 @@ export default function TentangPage() {
               </div>
             </section>
 
-            <section className="rounded-xl border border-[#E5EAF0] bg-white p-5 sm:p-6">
-              <h2 className="flex items-center gap-2 text-lg font-semibold text-[#17212B]">
-                <Database className="h-5 w-5 text-[#4F827D]" aria-hidden="true" /> Data & Privasi
+            <section className="rounded-xl border border-[#E6DDCA] bg-[#FFFCF4] p-5 sm:p-6">
+              <h2 className="flex items-center gap-2 text-lg font-semibold text-[#24343C]">
+                <Database className="h-5 w-5 text-[#5C7F6D]" aria-hidden="true" /> Data & Privasi
               </h2>
-              <div className="mt-3 space-y-3 text-sm leading-relaxed text-[#475569]">
+              <div className="mt-3 space-y-3 text-sm leading-relaxed text-[#4A5560]">
                 <p>
                   Semua progres — bab selesai, checkpoint, latihan, bookmark, riwayat simulasi, dan
                   preferensi — disimpan di{" "}
-                  <code className="rounded border border-[#E5EAF0] bg-[#F8FAFC] px-1 py-0.5 font-mono text-xs">
+                  <code className="rounded border border-[#E6DDCA] bg-[#F4EEDF] px-1 py-0.5 font-mono text-xs">
                     localStorage
                   </code>{" "}
                   browser Anda. Tidak ada data yang dikirim ke server, karena aplikasi ini
@@ -160,7 +160,7 @@ export default function TentangPage() {
                   Konsekuensinya: progres tidak otomatis berpindah antarperangkat, dan menghapus
                   data situs di browser akan menghapus progres. Gunakan fitur ekspor/impor JSON di
                   halaman{" "}
-                  <Link href="/progres" className="font-medium text-[#315E8A] underline underline-offset-2">
+                  <Link href="/progres" className="font-medium text-[#2E5A6B] underline underline-offset-2">
                     Progres
                   </Link>{" "}
                   untuk mencadangkan data.
@@ -168,11 +168,11 @@ export default function TentangPage() {
               </div>
             </section>
 
-            <section className="rounded-xl border border-[#E5EAF0] bg-white p-5 sm:p-6">
-              <h2 className="flex items-center gap-2 text-lg font-semibold text-[#17212B]">
+            <section className="rounded-xl border border-[#E6DDCA] bg-[#FFFCF4] p-5 sm:p-6">
+              <h2 className="flex items-center gap-2 text-lg font-semibold text-[#24343C]">
                 <Scale className="h-5 w-5 text-[#A66A2C]" aria-hidden="true" /> Catatan Penilaian
               </h2>
-              <div className="mt-3 space-y-3 text-sm leading-relaxed text-[#475569]">
+              <div className="mt-3 space-y-3 text-sm leading-relaxed text-[#4A5560]">
                 <p>
                   Soal objektif (pilihan ganda, prediksi output, debugging, dan lengkapi kode)
                   dinilai otomatis. Soal uraian dan implementasi kode tidak diklaim dinilai
@@ -185,11 +185,11 @@ export default function TentangPage() {
               </div>
             </section>
 
-            <section className="rounded-xl border border-[#E5EAF0] bg-white p-5 sm:p-6">
-              <h2 className="flex items-center gap-2 text-lg font-semibold text-[#17212B]">
-                <Wrench className="h-5 w-5 text-[#315E8A]" aria-hidden="true" /> Teknologi
+            <section className="rounded-xl border border-[#E6DDCA] bg-[#FFFCF4] p-5 sm:p-6">
+              <h2 className="flex items-center gap-2 text-lg font-semibold text-[#24343C]">
+                <Wrench className="h-5 w-5 text-[#2E5A6B]" aria-hidden="true" /> Teknologi
               </h2>
-              <p className="mt-2 text-sm leading-relaxed text-[#475569]">
+              <p className="mt-2 text-sm leading-relaxed text-[#4A5560]">
                 Dibangun sebagai aplikasi statis/SSG tanpa backend. Berikut tumpukan teknologi
                 utama:
               </p>
@@ -197,7 +197,7 @@ export default function TentangPage() {
                 {TECH_STACK.map((tech) => (
                   <span
                     key={tech}
-                    className="rounded-full border border-[#E5EAF0] bg-[#F8FAFC] px-2.5 py-1 text-xs font-medium text-[#475569]"
+                    className="rounded-full border border-[#E6DDCA] bg-[#F4EEDF] px-2.5 py-1 text-xs font-medium text-[#4A5560]"
                   >
                     {tech}
                   </span>
@@ -206,17 +206,17 @@ export default function TentangPage() {
             </section>
 
             <section>
-              <h2 className="flex items-center gap-2 text-lg font-semibold text-[#17212B]">
-                <Sparkles className="h-5 w-5 text-[#4F827D]" aria-hidden="true" /> Pertanyaan Umum
+              <h2 className="flex items-center gap-2 text-lg font-semibold text-[#24343C]">
+                <Sparkles className="h-5 w-5 text-[#5C7F6D]" aria-hidden="true" /> Pertanyaan Umum
               </h2>
               <Accordion className="mt-3" items={FAQ_ITEMS} defaultOpenId="sumber" />
             </section>
           </div>
 
           <aside className="space-y-4 lg:sticky lg:top-20 lg:self-start">
-            <div className="rounded-xl border border-[#E5EAF0] bg-white p-5">
-              <h2 className="flex items-center gap-2 text-sm font-semibold text-[#17212B]">
-                <Layers className="h-4 w-4 text-[#315E8A]" aria-hidden="true" /> Ringkasan
+            <div className="rounded-xl border border-[#E6DDCA] bg-[#FFFCF4] p-5">
+              <h2 className="flex items-center gap-2 text-sm font-semibold text-[#24343C]">
+                <Layers className="h-4 w-4 text-[#2E5A6B]" aria-hidden="true" /> Ringkasan
               </h2>
               <dl className="mt-3 space-y-2 text-sm">
                 {[
@@ -228,18 +228,18 @@ export default function TentangPage() {
                   ["Penyimpanan", "localStorage + JSON"],
                 ].map(([label, value]) => (
                   <div key={label} className="flex items-center justify-between gap-2">
-                    <dt className="text-[#64748B]">{label}</dt>
-                    <dd className="font-medium text-[#17212B]">{value}</dd>
+                    <dt className="text-[#6D6656]">{label}</dt>
+                    <dd className="font-medium text-[#24343C]">{value}</dd>
                   </div>
                 ))}
               </dl>
             </div>
 
-            <div className="rounded-xl border border-[#E5EAF0] bg-[#F8FAFC] p-5">
-              <h2 className="flex items-center gap-2 text-sm font-semibold text-[#17212B]">
-                <BookOpen className="h-4 w-4 text-[#315E8A]" aria-hidden="true" /> Mulai dari mana?
+            <div className="rounded-xl border border-[#E6DDCA] bg-[#F4EEDF] p-5">
+              <h2 className="flex items-center gap-2 text-sm font-semibold text-[#24343C]">
+                <BookOpen className="h-4 w-4 text-[#2E5A6B]" aria-hidden="true" /> Mulai dari mana?
               </h2>
-              <ol className="mt-3 space-y-2 text-sm text-[#475569]">
+              <ol className="mt-3 space-y-2 text-sm text-[#4A5560]">
                 {[
                   "Baca ringkasan tiap modul.",
                   "Selesaikan checkpoint interaktif.",
@@ -247,7 +247,7 @@ export default function TentangPage() {
                   "Uji kesiapan lewat simulasi UAS.",
                 ].map((step, index) => (
                   <li key={step} className="flex gap-2">
-                    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-white text-[11px] font-semibold text-[#315E8A]">
+                    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#FFFCF4] text-[11px] font-semibold text-[#2E5A6B]">
                       {index + 1}
                     </span>
                     <span className="leading-relaxed">{step}</span>
@@ -266,11 +266,11 @@ export default function TentangPage() {
               </div>
             </div>
 
-            <div className="rounded-xl border border-[#D7E2EE] bg-[#F1F6FA] p-5">
-              <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#315E8A]">
+            <div className="rounded-xl border border-[#D8D0BE] bg-[#E9EFE8] p-5">
+              <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#2E5A6B]">
                 <Sparkles className="h-3.5 w-3.5" aria-hidden="true" /> Prinsip
               </p>
-              <p className="mt-2 text-sm leading-relaxed text-[#475569]">
+              <p className="mt-2 text-sm leading-relaxed text-[#4A5560]">
                 White-first, tenang, dan fokus pada materi. Animasi dipakai seperlunya dan
                 menghormati preferensi reduced-motion.
               </p>

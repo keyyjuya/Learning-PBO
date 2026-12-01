@@ -22,7 +22,7 @@ export function BackToTop() {
       onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
       aria-label="Kembali ke atas halaman"
       className={cn(
-        "fixed bottom-5 right-5 z-40 inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[#E5EAF0] bg-white text-[#315E8A] shadow-[0_10px_30px_-12px_rgba(23,33,43,0.35)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#CBD5E1]",
+        "fixed bottom-5 right-5 z-40 inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[#E6DDCA] bg-[#FFFCF4] text-[#2E5A6B] shadow-[0_10px_30px_-12px_rgba(23,33,43,0.35)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#CBBFA8]",
         visible ? "pointer-events-auto opacity-100" : "pointer-events-none translate-y-2 opacity-0"
       )}
     >

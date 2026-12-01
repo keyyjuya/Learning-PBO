@@ -26,10 +26,10 @@ function OptionList({
         <label
           key={index}
           className={cn(
-            "flex cursor-pointer items-start gap-2.5 rounded-md border bg-white px-3 py-2.5 text-sm transition-colors",
+            "flex cursor-pointer items-start gap-2.5 rounded-md border bg-[#FFFCF4] px-3 py-2.5 text-sm transition-colors",
             answer?.selectedOptionIndex === index
-              ? "border-[#315E8A] ring-1 ring-[#315E8A]"
-              : "border-[#E5EAF0] hover:border-[#CBD5E1]",
+              ? "border-[#2E5A6B] ring-1 ring-[#2E5A6B]"
+              : "border-[#E6DDCA] hover:border-[#CBBFA8]",
             disabled && "cursor-not-allowed opacity-70"
           )}
         >
@@ -41,7 +41,7 @@ function OptionList({
             disabled={disabled}
             onChange={() => onChange({ selectedOptionIndex: index })}
           />
-          <span className="whitespace-pre-wrap font-mono text-xs leading-relaxed text-[#17212B]">
+          <span className="whitespace-pre-wrap font-mono text-xs leading-relaxed text-[#24343C]">
             {option}
           </span>
         </label>
@@ -83,7 +83,7 @@ export function QuestionAnswerForm({
         <div>
           <label
             htmlFor={`q-${question.id}-text`}
-            className="text-xs font-medium text-[#64748B]"
+            className="text-xs font-medium text-[#6D6656]"
           >
             Tulis output eksak
           </label>
@@ -108,7 +108,7 @@ export function QuestionAnswerForm({
               <div key={blank.id}>
                 <label
                   htmlFor={`q-${question.id}-${blank.id}`}
-                  className="text-xs font-medium text-[#64748B]"
+                  className="text-xs font-medium text-[#6D6656]"
                 >
                   {blank.label}
                 </label>
@@ -150,7 +150,7 @@ export function QuestionAnswerForm({
         <div>
           <label
             htmlFor={`q-${question.id}-impl`}
-            className="text-xs font-medium text-[#64748B]"
+            className="text-xs font-medium text-[#6D6656]"
           >
             Tulis solusi kode Java Anda
           </label>
@@ -174,7 +174,7 @@ export function QuestionAnswerForm({
         <div>
           <label
             htmlFor={`q-${question.id}-essay`}
-            className="text-xs font-medium text-[#64748B]"
+            className="text-xs font-medium text-[#6D6656]"
           >
             Tulis jawaban uraian Anda
           </label>

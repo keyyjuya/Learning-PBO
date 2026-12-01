@@ -80,9 +80,9 @@ export function MatchConceptCheckpointWidget({
         {checkpoint.pairs.map((pair) => (
           <li
             key={pair.id}
-            className="grid items-center gap-2 rounded-md border border-[#E5EAF0] bg-white p-3 sm:grid-cols-[1fr_1fr]"
+            className="grid items-center gap-2 rounded-md border border-[#E6DDCA] bg-[#FFFCF4] p-3 sm:grid-cols-[1fr_1fr]"
           >
-            <span className="text-sm font-medium text-[#17212B]">{pair.left}</span>
+            <span className="text-sm font-medium text-[#24343C]">{pair.left}</span>
             <Select
               id={`${checkpoint.id}-${pair.id}`}
               label={`Pasangan untuk ${pair.left}`}

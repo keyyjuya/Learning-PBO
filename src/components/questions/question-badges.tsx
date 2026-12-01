@@ -29,7 +29,7 @@ export function QuestionBadges({ question }: { question: QuestionItem }) {
       <Badge variant={question.sourceType === "uas-inspired" ? "accent" : "warm"}>
         {sourceLabel(question.sourceType)}
       </Badge>
-      <span className="text-xs text-[#94A3B8]">{question.points} poin</span>
+      <span className="text-xs text-[#9A9280]">{question.points} poin</span>
     </div>
   );
 }

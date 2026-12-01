@@ -59,10 +59,10 @@ export function QuickQuizCheckpointWidget({
           <label
             key={index}
             className={cn(
-              "flex cursor-pointer items-start gap-2.5 rounded-md border bg-white px-3 py-2 text-sm transition-colors",
+              "flex cursor-pointer items-start gap-2.5 rounded-md border bg-[#FFFCF4] px-3 py-2 text-sm transition-colors",
               selected === index
-                ? "border-[#315E8A] ring-1 ring-[#315E8A]"
-                : "border-[#E5EAF0] hover:border-[#CBD5E1]"
+                ? "border-[#2E5A6B] ring-1 ring-[#2E5A6B]"
+                : "border-[#E6DDCA] hover:border-[#CBBFA8]"
             )}
           >
             <input
@@ -72,7 +72,7 @@ export function QuickQuizCheckpointWidget({
               checked={selected === index}
               onChange={() => setSelected(index)}
             />
-            <span className="text-[#17212B]">{option}</span>
+            <span className="text-[#24343C]">{option}</span>
           </label>
         ))}
       </fieldset>

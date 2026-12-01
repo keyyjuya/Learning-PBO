@@ -25,7 +25,7 @@ function MiniCode({ children }: { children: React.ReactNode }) {
 
 function PreviewCard({ children }: { children: React.ReactNode }) {
   return (
-    <div className="rounded-xl border border-[#E5EAF0] bg-white p-4 shadow-[0_1px_2px_rgba(23,33,43,0.03)]">
+    <div className="rounded-xl border border-[#E6DDCA] bg-[#FFFCF4] p-4 shadow-[0_1px_2px_rgba(23,33,43,0.03)]">
       {children}
     </div>
   );
@@ -41,7 +41,7 @@ const TYPES = [
       "Baca alur eksekusi, lalu tentukan output eksak. Cocok untuk menguji pemahaman operator, loop, dan urutan statement.",
     preview: (
       <PreviewCard>
-        <p className="text-xs font-medium text-[#17212B]">Apa output program berikut?</p>
+        <p className="text-xs font-medium text-[#24343C]">Apa output program berikut?</p>
         <div className="mt-2">
           <MiniCode>
             <span className="text-[#8FB6E0]">int</span> x = <span className="text-[#D9A45B]">5</span>;{"\n"}
@@ -57,13 +57,13 @@ const TYPES = [
                 "flex items-center gap-2 rounded-md border px-2.5 py-1.5 text-xs",
                 index === 1
                   ? "border-[#CBE3D8] bg-[#EFF8F4] text-[#1F4A38]"
-                  : "border-[#E5EAF0] text-[#64748B]"
+                  : "border-[#E6DDCA] text-[#6D6656]"
               )}
             >
               {index === 1 ? (
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#34765B]" aria-hidden="true" />
+                <CheckCircle2 className="h-3.5 w-3.5 text-[#3F7A5E]" aria-hidden="true" />
               ) : (
-                <XCircle className="h-3.5 w-3.5 text-[#CBD5E1]" aria-hidden="true" />
+                <XCircle className="h-3.5 w-3.5 text-[#CBBFA8]" aria-hidden="true" />
               )}
               <span className="font-mono">{option}</span>
             </div>
@@ -81,7 +81,7 @@ const TYPES = [
       "Telusuri kode yang tampak benar, temukan baris bermasalah, lalu pelajari perbaikannya.",
     preview: (
       <PreviewCard>
-        <p className="text-xs font-medium text-[#17212B]">Baris mana yang menyebabkan error?</p>
+        <p className="text-xs font-medium text-[#24343C]">Baris mana yang menyebabkan error?</p>
         <div className="mt-2">
           <MiniCode>
             <span className="text-[#8FB6E0]">class</span> Akun {"{"}\n
@@ -108,7 +108,7 @@ const TYPES = [
       "Lengkapi potongan kode dengan sintaks Java yang tepat. Jawaban dinormalisasi agar toleran terhadap spasi.",
     preview: (
       <PreviewCard>
-        <p className="text-xs font-medium text-[#17212B]">Lengkapi perulangan berikut.</p>
+        <p className="text-xs font-medium text-[#24343C]">Lengkapi perulangan berikut.</p>
         <div className="mt-2">
           <MiniCode>
             <span className="text-[#8FB6E0]">for</span> (<span className="text-[#8FB6E0]">int</span> i ={" "}
@@ -121,7 +121,7 @@ const TYPES = [
             {"}"}
           </MiniCode>
         </div>
-        <div className="mt-2 flex items-center gap-2 rounded-md border border-[#D7E2EE] bg-[#F1F6FA] px-2.5 py-2 text-xs text-[#315E8A]">
+        <div className="mt-2 flex items-center gap-2 rounded-md border border-[#D8D0BE] bg-[#E9EFE8] px-2.5 py-2 text-xs text-[#2E5A6B]">
           <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
           Jawaban benar: <span className="font-mono">data.length</span>
         </div>
@@ -137,7 +137,7 @@ const TYPES = [
       "Uji pemahaman definisi dan prinsip PBO dengan umpan balik instan dan penjelasan singkat.",
     preview: (
       <PreviewCard>
-        <p className="text-xs font-medium text-[#17212B]">
+        <p className="text-xs font-medium text-[#24343C]">
           Manakah yang paling tepat menggambarkan enkapsulasi?
         </p>
         <div className="mt-2 space-y-1.5">
@@ -152,7 +152,7 @@ const TYPES = [
                 "rounded-md border px-2.5 py-1.5 text-xs leading-relaxed",
                 index === 0
                   ? "border-[#CBE3D8] bg-[#EFF8F4] text-[#1F4A38]"
-                  : "border-[#E5EAF0] text-[#64748B]"
+                  : "border-[#E6DDCA] text-[#6D6656]"
               )}
             >
               {option}
@@ -171,13 +171,13 @@ const TYPES = [
       "Pasangkan konsep PBO dengan definisinya untuk memperkuat peta mental antar istilah.",
     preview: (
       <PreviewCard>
-        <p className="text-xs font-medium text-[#17212B]">Cocokkan istilah dengan definisinya.</p>
+        <p className="text-xs font-medium text-[#24343C]">Cocokkan istilah dengan definisinya.</p>
         <div className="mt-2 grid grid-cols-2 gap-2 text-xs">
           <div className="space-y-1.5">
             {["Inheritance", "Polymorphism", "Encapsulation"].map((term) => (
               <div
                 key={term}
-                className="rounded-md border border-[#D7E2EE] bg-[#F1F6FA] px-2.5 py-1.5 font-medium text-[#315E8A]"
+                className="rounded-md border border-[#D8D0BE] bg-[#E9EFE8] px-2.5 py-1.5 font-medium text-[#2E5A6B]"
               >
                 {term}
               </div>
@@ -191,7 +191,7 @@ const TYPES = [
             ].map((definition) => (
               <div
                 key={definition}
-                className="rounded-md border border-[#E5EAF0] bg-white px-2.5 py-1.5 leading-relaxed text-[#475569]"
+                className="rounded-md border border-[#E6DDCA] bg-[#FFFCF4] px-2.5 py-1.5 leading-relaxed text-[#4A5560]"
               >
                 {definition}
               </div>
@@ -210,7 +210,7 @@ const TYPES = [
       "Rancang class atau method sesuai spesifikasi, lalu bandingkan dengan solusi acuan dan rubrik.",
     preview: (
       <PreviewCard>
-        <p className="text-xs font-medium text-[#17212B]">
+        <p className="text-xs font-medium text-[#24343C]">
           Lengkapi class berikut agar memenuhi rubrik.
         </p>
         <div className="mt-2">
@@ -227,7 +227,7 @@ const TYPES = [
           {["Constructor", "Getter", "Setter", "Validasi"].map((item) => (
             <span
               key={item}
-              className="rounded-full border border-[#D4E4E2] bg-[#F0F7F6] px-2 py-0.5 text-[10px] font-medium text-[#3F6B67]"
+              className="rounded-full border border-[#D5DCCF] bg-[#EAF0E9] px-2 py-0.5 text-[10px] font-medium text-[#4A6E5E]"
             >
               {item}
             </span>
@@ -242,13 +242,13 @@ export function CheckpointShowcase() {
   return (
     <Tabs defaultValue={TYPES[0].id} className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
       <div>
-        <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#4F827D]">
+        <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#5C7F6D]">
           <Sparkles className="h-3.5 w-3.5" aria-hidden="true" /> Belajar Aktif
         </p>
-        <h2 className="mt-2 text-2xl font-semibold tracking-tight text-[#17212B]">
+        <h2 className="mt-2 text-2xl font-semibold tracking-tight text-[#24343C]">
           Enam cara menguji pemahaman Anda
         </h2>
-        <p className="mt-3 text-sm leading-relaxed text-[#64748B]">
+        <p className="mt-3 text-sm leading-relaxed text-[#6D6656]">
           Checkpoint tersebar di sela materi dengan umpan balik dan pembahasan. Fokusnya bukan
           menghafal, tetapi memahami cara kerja kode Java dan konsep PBO di baliknya.
         </p>
@@ -257,7 +257,7 @@ export function CheckpointShowcase() {
             <TabsTrigger
               key={type.id}
               value={type.id}
-              className="gap-1.5 rounded-full border border-[#E5EAF0] bg-white px-3 py-1.5 text-xs text-[#64748B] hover:border-[#CBD5E1] hover:text-[#17212B] data-[state=active]:border-[#315E8A] data-[state=active]:bg-[#F1F6FA] data-[state=active]:text-[#315E8A] data-[state=active]:shadow-none"
+              className="gap-1.5 rounded-full border border-[#E6DDCA] bg-[#FFFCF4] px-3 py-1.5 text-xs text-[#6D6656] hover:border-[#CBBFA8] hover:text-[#24343C] data-[state=active]:border-[#2E5A6B] data-[state=active]:bg-[#E9EFE8] data-[state=active]:text-[#2E5A6B] data-[state=active]:shadow-none"
             >
               <type.icon className="h-3.5 w-3.5" aria-hidden="true" />
               {type.label}
@@ -266,7 +266,7 @@ export function CheckpointShowcase() {
         </TabsList>
         <Link
           href="/materi"
-          className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-[#315E8A] hover:underline"
+          className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-[#2E5A6B] hover:underline"
         >
           Mulai dari bab pertama <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
         </Link>
@@ -275,14 +275,14 @@ export function CheckpointShowcase() {
       <div>
         {TYPES.map((type) => (
           <TabsContent key={type.id} value={type.id} className="mt-0">
-            <div className="rounded-2xl border border-[#E5EAF0] bg-[#F8FAFC] p-4 sm:p-5">
+            <div className="rounded-2xl border border-[#E6DDCA] bg-[#F4EEDF] p-4 sm:p-5">
               <div className="mb-3 flex items-start gap-3">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white text-[#315E8A] shadow-[0_1px_2px_rgba(23,33,43,0.06)]">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#FFFCF4] text-[#2E5A6B] shadow-[0_1px_2px_rgba(23,33,43,0.06)]">
                   <type.icon className="h-4.5 w-4.5" aria-hidden="true" />
                 </span>
                 <div>
-                  <h3 className="text-sm font-semibold text-[#17212B]">{type.title}</h3>
-                  <p className="mt-0.5 text-xs leading-relaxed text-[#64748B]">
+                  <h3 className="text-sm font-semibold text-[#24343C]">{type.title}</h3>
+                  <p className="mt-0.5 text-xs leading-relaxed text-[#6D6656]">
                     {type.description}
                   </p>
                 </div>

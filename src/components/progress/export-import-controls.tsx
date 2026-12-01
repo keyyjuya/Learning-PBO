@@ -66,9 +66,9 @@ export function ExportImportControls() {
   }
 
   return (
-    <div className="rounded-lg border border-[#E5EAF0] bg-white p-5">
-      <h2 className="text-sm font-semibold text-[#17212B]">Kelola Data Progres</h2>
-      <p className="mt-1 text-xs leading-relaxed text-[#64748B]">
+    <div className="rounded-lg border border-[#E6DDCA] bg-[#FFFCF4] p-5">
+      <h2 className="text-sm font-semibold text-[#24343C]">Kelola Data Progres</h2>
+      <p className="mt-1 text-xs leading-relaxed text-[#6D6656]">
         Data hanya tersimpan di browser perangkat ini (localStorage) dan tidak disinkronkan ke
         cloud. Ekspor berkas JSON untuk mencadangkan atau memindahkan progres.
       </p>

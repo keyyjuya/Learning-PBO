@@ -14,7 +14,7 @@ export default function ProgresPage() {
       <PageHeader
         eyebrow="Progres"
         title="Progres & Data Belajar"
-        description="Seluruh progres disimpan lokal di perangkat Anda (localStorage) dan tidak disinkronkan ke cloud. Gunakan ekspor/impor JSON untuk mencadangkan atau memindahkan data."
+        description="Data belajar tersimpan lokal di perangkat Anda. Ekspor/impor JSON untuk cadangan."
       />
       <div className="mx-auto max-w-[1280px] px-4 py-10 sm:px-6">
         <ProgressDashboardClient />

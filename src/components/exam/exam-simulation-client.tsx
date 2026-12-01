@@ -123,7 +123,7 @@ export function ExamSimulationClient({ questions }: { questions: QuestionItem[] 
   if (!hasHydrated) {
     return (
       <div className="mx-auto max-w-[1280px] px-4 py-16 text-center sm:px-6">
-        <p className="text-sm text-[#64748B]">Memuat sesi simulasi…</p>
+        <p className="text-sm text-[#6D6656]">Memuat sesi simulasi…</p>
       </div>
     );
   }
@@ -131,7 +131,7 @@ export function ExamSimulationClient({ questions }: { questions: QuestionItem[] 
   if (!session) {
     return (
       <div className="mx-auto max-w-[1280px] px-4 py-16 text-center sm:px-6">
-        <p className="text-sm text-[#64748B]">Menyiapkan sesi simulasi…</p>
+        <p className="text-sm text-[#6D6656]">Menyiapkan sesi simulasi…</p>
       </div>
     );
   }
@@ -162,13 +162,13 @@ export function ExamSimulationClient({ questions }: { questions: QuestionItem[] 
   const currentAnswer = session.answers[current.id];
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC]">
+    <div className="min-h-screen bg-[#F4EEDF]">
       {/* Exam top bar */}
-      <div className="sticky top-14 z-30 border-b border-[#E5EAF0] bg-white">
+      <div className="sticky top-14 z-30 border-b border-[#E6DDCA] bg-[#FFFCF4]">
         <div className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <div className="min-w-0">
-            <p className="truncate text-sm font-semibold text-[#17212B]">{session.title}</p>
-            <p className="text-xs text-[#64748B]">
+            <p className="truncate text-sm font-semibold text-[#24343C]">{session.title}</p>
+            <p className="text-xs text-[#6D6656]">
               Soal {currentIndex + 1} dari {sessionQuestions.length} · {answeredCount} terjawab
             </p>
           </div>
@@ -178,7 +178,7 @@ export function ExamSimulationClient({ questions }: { questions: QuestionItem[] 
                 "inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 font-mono text-sm font-semibold tabular-nums",
                 isTimeLow
                   ? "border-[#EED2D2] bg-[#FDF3F3] text-[#B64A4A]"
-                  : "border-[#D7E2EE] bg-[#F1F6FA] text-[#315E8A]"
+                  : "border-[#D8D0BE] bg-[#E9EFE8] text-[#2E5A6B]"
               )}
               role="timer"
               aria-live="off"
@@ -209,7 +209,7 @@ export function ExamSimulationClient({ questions }: { questions: QuestionItem[] 
             </Alert>
           ) : null}
 
-          <div className="rounded-lg border border-[#E5EAF0] bg-white p-5 sm:p-6">
+          <div className="rounded-lg border border-[#E6DDCA] bg-[#FFFCF4] p-5 sm:p-6">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <Badge variant="default">Nomor {currentIndex + 1}</Badge>
               <Button
@@ -236,7 +236,7 @@ export function ExamSimulationClient({ questions }: { questions: QuestionItem[] 
               <QuestionBadges question={current} />
             </div>
 
-            <p className="mt-4 text-sm leading-relaxed text-[#17212B]">{current.question}</p>
+            <p className="mt-4 text-sm leading-relaxed text-[#24343C]">{current.question}</p>
 
             {current.code ? (
               <div className="mt-3">
@@ -258,7 +258,7 @@ export function ExamSimulationClient({ questions }: { questions: QuestionItem[] 
               />
             </div>
 
-            <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-[#E5EAF0] pt-4">
+            <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-[#E6DDCA] pt-4">
               <Button
                 type="button"
                 variant="secondary"
@@ -268,7 +268,7 @@ export function ExamSimulationClient({ questions }: { questions: QuestionItem[] 
               >
                 <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" /> Sebelumnya
               </Button>
-              <span className="text-xs text-[#94A3B8]">
+              <span className="text-xs text-[#9A9280]">
                 {current.points} poin · Jawaban tersimpan otomatis
               </span>
               {currentIndex < sessionQuestions.length - 1 ? (
@@ -311,8 +311,8 @@ export function ExamSimulationClient({ questions }: { questions: QuestionItem[] 
 
         {/* Navigation panel */}
         <aside className="space-y-4 lg:sticky lg:top-32 lg:self-start">
-          <div className="rounded-lg border border-[#E5EAF0] bg-white p-4">
-            <p className="text-xs font-semibold uppercase tracking-wide text-[#64748B]">
+          <div className="rounded-lg border border-[#E6DDCA] bg-[#FFFCF4] p-4">
+            <p className="text-xs font-semibold uppercase tracking-wide text-[#6D6656]">
               Navigasi Soal
             </p>
             <Select
@@ -348,10 +348,10 @@ export function ExamSimulationClient({ questions }: { questions: QuestionItem[] 
                     className={cn(
                       "relative flex h-8 items-center justify-center rounded-md border text-xs font-medium transition-colors",
                       isCurrent
-                        ? "border-[#315E8A] bg-[#315E8A] text-white"
+                        ? "border-[#2E5A6B] bg-[#2E5A6B] text-white"
                         : answered
-                          ? "border-[#CBE3D8] bg-[#EFF8F4] text-[#34765B] hover:border-[#34765B]"
-                          : "border-[#E5EAF0] bg-white text-[#64748B] hover:border-[#CBD5E1]"
+                          ? "border-[#CBE3D8] bg-[#EFF8F4] text-[#3F7A5E] hover:border-[#3F7A5E]"
+                          : "border-[#E6DDCA] bg-[#FFFCF4] text-[#6D6656] hover:border-[#CBBFA8]"
                     )}
                   >
                     {index + 1}
@@ -366,37 +366,37 @@ export function ExamSimulationClient({ questions }: { questions: QuestionItem[] 
               })}
             </div>
 
-            <dl className="mt-4 space-y-1.5 border-t border-[#E5EAF0] pt-3 text-xs text-[#64748B]">
+            <dl className="mt-4 space-y-1.5 border-t border-[#E6DDCA] pt-3 text-xs text-[#6D6656]">
               <div className="flex items-center justify-between">
                 <dt>Terjawab</dt>
-                <dd className="font-medium text-[#17212B]">{answeredCount}</dd>
+                <dd className="font-medium text-[#24343C]">{answeredCount}</dd>
               </div>
               <div className="flex items-center justify-between">
                 <dt>Ditandai</dt>
-                <dd className="font-medium text-[#17212B]">{flaggedCount}</dd>
+                <dd className="font-medium text-[#24343C]">{flaggedCount}</dd>
               </div>
               <div className="flex items-center justify-between">
                 <dt>Belum dijawab</dt>
-                <dd className="font-medium text-[#17212B]">
+                <dd className="font-medium text-[#24343C]">
                   {sessionQuestions.length - answeredCount}
                 </dd>
               </div>
             </dl>
           </div>
 
-          <div className="rounded-lg border border-[#E5EAF0] bg-white p-4">
-            <p className="flex items-center gap-1.5 text-xs font-semibold text-[#17212B]">
-              <Clock className="h-3.5 w-3.5 text-[#315E8A]" aria-hidden="true" /> Waktu tersisa
+          <div className="rounded-lg border border-[#E6DDCA] bg-[#FFFCF4] p-4">
+            <p className="flex items-center gap-1.5 text-xs font-semibold text-[#24343C]">
+              <Clock className="h-3.5 w-3.5 text-[#2E5A6B]" aria-hidden="true" /> Waktu tersisa
             </p>
             <p
               className={cn(
                 "mt-1 font-mono text-lg font-semibold tabular-nums",
-                isTimeLow ? "text-[#B64A4A]" : "text-[#315E8A]"
+                isTimeLow ? "text-[#B64A4A]" : "text-[#2E5A6B]"
               )}
             >
               {formatDurationMinutes(remainingSeconds)}
             </p>
-            <p className="mt-1 text-[11px] leading-relaxed text-[#94A3B8]">
+            <p className="mt-1 text-[11px] leading-relaxed text-[#9A9280]">
               Timer berjalan berdasarkan waktu mulai sesi dan tetap akurat setelah refresh.
             </p>
           </div>

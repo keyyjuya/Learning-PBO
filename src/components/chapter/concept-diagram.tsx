@@ -1,14 +1,14 @@
 import type { DiagramData } from "@/types/curriculum";
 
 const boxStyle = {
-  fill: "#FFFFFF",
-  stroke: "#CBD5E1",
+  fill: "#FFFCF4",
+  stroke: "#CBBFA8",
   strokeWidth: 1.4,
 } as const;
 
 const accentBox = {
-  fill: "#F1F6FA",
-  stroke: "#315E8A",
+  fill: "#E9EFE8",
+  stroke: "#2E5A6B",
   strokeWidth: 1.6,
 } as const;
 
@@ -36,7 +36,7 @@ function Box({
         textAnchor="middle"
         fontSize="12"
         fontFamily="var(--font-sans)"
-        fill="#17212B"
+        fill="#24343C"
         fontWeight={500}
       >
         {label}
@@ -63,7 +63,7 @@ function Arrow({
         y1={from[1]}
         x2={to[0]}
         y2={to[1]}
-        stroke="#64748B"
+        stroke="#6D6656"
         strokeWidth={1.3}
         strokeDasharray={dashed ? "5 4" : undefined}
         markerEnd="url(#arrow)"
@@ -74,7 +74,7 @@ function Arrow({
           y={(from[1] + to[1]) / 2 - 6}
           textAnchor="middle"
           fontSize="10.5"
-          fill="#64748B"
+          fill="#6D6656"
         >
           {label}
         </text>
@@ -95,7 +95,7 @@ function DiagramSvg({ type }: { type: DiagramData["type"] }) {
         orient="auto"
         markerUnits="strokeWidth"
       >
-        <path d="M0,0 L7,3 L0,6 z" fill="#64748B" />
+        <path d="M0,0 L7,3 L0,6 z" fill="#6D6656" />
       </marker>
     </defs>
   );
@@ -131,8 +131,8 @@ function DiagramSvg({ type }: { type: DiagramData["type"] }) {
       return (
         <svg viewBox="0 0 460 170" role="img" className="h-auto w-full">
           {common}
-          <rect x={120} y={30} width={220} height={110} rx={10} fill="#F8FAFC" stroke="#315E8A" strokeWidth={1.6} />
-          <text x={230} y={52} textAnchor="middle" fontSize="12" fill="#17212B" fontWeight={600}>
+          <rect x={120} y={30} width={220} height={110} rx={10} fill="#F4EEDF" stroke="#2E5A6B" strokeWidth={1.6} />
+          <text x={230} y={52} textAnchor="middle" fontSize="12" fill="#24343C" fontWeight={600}>
             class Rekening
           </text>
           <Box x={138} y={64} w={184} h={34} label="private int saldo" />
@@ -210,14 +210,14 @@ function DiagramSvg({ type }: { type: DiagramData["type"] }) {
 
 export function ConceptDiagram({ diagram }: { diagram: DiagramData }) {
   return (
-    <figure className="rounded-lg border border-[#E5EAF0] bg-[#F8FAFC] p-4 sm:p-6">
+    <figure className="rounded-lg border border-[#E6DDCA] bg-[#F4EEDF] p-4 sm:p-6">
       <div className="mb-3">
-        <h3 className="text-sm font-semibold text-[#17212B]">{diagram.title}</h3>
+        <h3 className="text-sm font-semibold text-[#24343C]">{diagram.title}</h3>
       </div>
-      <div className="rounded-md border border-[#E5EAF0] bg-white p-3">
+      <div className="rounded-md border border-[#E6DDCA] bg-[#FFFCF4] p-3">
         <DiagramSvg type={diagram.type} />
       </div>
-      <figcaption className="mt-3 text-xs leading-relaxed text-[#64748B]">
+      <figcaption className="mt-3 text-xs leading-relaxed text-[#6D6656]">
         {diagram.caption}
       </figcaption>
     </figure>

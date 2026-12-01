@@ -27,15 +27,14 @@ export function ModulePath() {
     <div>
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#4F827D]">
-            <Compass className="h-3.5 w-3.5" aria-hidden="true" /> Jalur Belajar 8 Modul
+          <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#5C7F6D]">
+            <Compass className="h-3.5 w-3.5" aria-hidden="true" /> Jalur belajar · 8 modul
           </p>
-          <h2 className="mt-2 text-2xl font-semibold tracking-tight text-[#17212B]">
-            Ikuti urutan modul, dari dasar sampai Java I/O
+          <h2 className="mt-2 text-2xl font-semibold tracking-tight text-[#24343C]">
+            Mulai dari dasar, lanjut sampai Java I/O
           </h2>
-          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#64748B]">
-            Setiap bab memuat rangkuman, contoh kode Java, checkpoint interaktif, dan ringkasan.
-            Progres di bawah mengikuti aktivitas Anda di browser ini.
+          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#6D6656]">
+            Baca ringkasan, coba demo kode, lalu uji pemahaman dengan checkpoint di tiap bab.
           </p>
         </div>
         <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:items-center">
@@ -74,38 +73,38 @@ export function ModulePath() {
             <li key={chapter.id}>
               <Link
                 href={`/materi/${chapter.slug}`}
-                className="group card-lift relative flex h-full flex-col overflow-hidden rounded-xl border border-[#E5EAF0] bg-white p-4 hover:border-[#9DB8D2]"
+                className="group card-lift relative flex h-full flex-col overflow-hidden rounded-xl border border-[#E6DDCA] bg-[#FFFCF4] p-4 hover:border-[#C9B891]"
               >
                 <span
                   className={cn(
-                    "absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 bg-gradient-to-r from-[#315E8A] to-[#4F827D] transition-transform duration-300 group-hover:scale-x-100",
+                    "absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 bg-gradient-to-r from-[#2E5A6B] to-[#5C7F6D] transition-transform duration-300 group-hover:scale-x-100",
                     pct > 0 && "scale-x-100"
                   )}
                   aria-hidden="true"
                 />
                 <div className="flex items-center justify-between">
-                  <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#F1F6FA] text-xs font-semibold text-[#315E8A]">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#E9EFE8] text-xs font-semibold text-[#2E5A6B]">
                     {String(chapter.number).padStart(2, "0")}
                   </span>
                   {isCompleted ? (
-                    <span className="inline-flex items-center gap-1 rounded-full bg-[#EFF8F4] px-2 py-0.5 text-[10px] font-medium text-[#34765B]">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-[#EFF8F4] px-2 py-0.5 text-[10px] font-medium text-[#3F7A5E]">
                       <CheckCircle2 className="h-3 w-3" aria-hidden="true" /> Selesai
                     </span>
                   ) : (
-                    <span className="text-[11px] font-medium text-[#94A3B8]">{pct}%</span>
+                    <span className="text-[11px] font-medium text-[#9A9280]">{pct}%</span>
                   )}
                 </div>
-                <h3 className="mt-3 text-sm font-semibold leading-snug text-[#17212B] group-hover:text-[#315E8A]">
+                <h3 className="mt-3 text-sm font-semibold leading-snug text-[#24343C] group-hover:text-[#2E5A6B]">
                   {chapter.title}
                 </h3>
-                <p className="mt-1.5 line-clamp-2 flex-1 text-xs leading-relaxed text-[#64748B]">
+                <p className="mt-1.5 line-clamp-2 flex-1 text-xs leading-relaxed text-[#6D6656]">
                   {chapter.subtitle}
                 </p>
                 <Progress value={isCompleted ? 100 : pct} className="mt-3 h-1" />
-                <div className="mt-2 flex items-center justify-between text-[11px] text-[#94A3B8]">
+                <div className="mt-2 flex items-center justify-between text-[11px] text-[#9A9280]">
                   <span>{passed}/{chapter.checkpoints.length} checkpoint</span>
                   <ArrowRight
-                    className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:text-[#315E8A]"
+                    className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:text-[#2E5A6B]"
                     aria-hidden="true"
                   />
                 </div>
@@ -116,7 +115,7 @@ export function ModulePath() {
       </ol>
 
       {!hasHydrated ? (
-        <p className="mt-3 text-[11px] text-[#94A3B8]">Memuat progres lokal…</p>
+        <p className="mt-3 text-[11px] text-[#9A9280]">Memuat progres lokal…</p>
       ) : null}
     </div>
   );

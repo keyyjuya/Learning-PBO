@@ -21,12 +21,12 @@ export function CodePracticeClient({ groups }: { groups: CodePracticeGroup[] }) 
   const active = groups.find((group) => group.chapterId === activeChapterId) ?? groups[0];
 
   if (!active) {
-    return <p className="text-sm text-[#64748B]">Belum ada contoh kode untuk dilatih.</p>;
+    return <p className="text-sm text-[#6D6656]">Belum ada contoh kode untuk dilatih.</p>;
   }
 
   return (
     <div className="space-y-5">
-      <div className="rounded-xl border border-[#E5EAF0] bg-white p-4 shadow-[0_1px_2px_rgba(23,33,43,0.03)]">
+      <div className="rounded-xl border border-[#E6DDCA] bg-[#FFFCF4] p-4 shadow-[0_1px_2px_rgba(23,33,43,0.03)]">
         <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
           <Select
             id="pilih-bab-kode"
@@ -53,12 +53,12 @@ export function CodePracticeClient({ groups }: { groups: CodePracticeGroup[] }) 
             </Button>
           </div>
         </div>
-        <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-[#EEF2F6] pt-3">
+        <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-[#EFE7D6] pt-3">
           <Badge variant="default">
             <Code2 className="h-3 w-3" aria-hidden="true" /> {active.snippets.length} contoh kode
           </Badge>
           <Badge variant="secondary">Modul {active.chapterNumber}</Badge>
-          <p className="text-xs text-[#64748B]">
+          <p className="text-xs text-[#6D6656]">
             Pilih contoh, tulis prediksi output, lalu bandingkan dengan pembahasan.
           </p>
         </div>

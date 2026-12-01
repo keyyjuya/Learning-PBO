@@ -21,23 +21,23 @@ export function ExamStartButton() {
     ).length;
 
     return (
-      <div className="overflow-hidden rounded-xl border border-[#D7E2EE] bg-white">
-        <div className="border-b border-[#D7E2EE] bg-[#F1F6FA] px-5 py-3">
-          <p className="flex items-center gap-2 text-sm font-semibold text-[#17212B]">
-            <Timer className="h-4 w-4 text-[#315E8A]" aria-hidden="true" /> Sesi simulasi sedang
+      <div className="overflow-hidden rounded-xl border border-[#D8D0BE] bg-[#FFFCF4]">
+        <div className="border-b border-[#D8D0BE] bg-[#E9EFE8] px-5 py-3">
+          <p className="flex items-center gap-2 text-sm font-semibold text-[#24343C]">
+            <Timer className="h-4 w-4 text-[#2E5A6B]" aria-hidden="true" /> Sesi simulasi sedang
             berjalan
           </p>
         </div>
         <div className="p-5">
-          <p className="text-sm text-[#64748B]">
+          <p className="text-sm text-[#6D6656]">
             Anda memiliki sesi aktif dengan{" "}
-            <span className="font-medium text-[#17212B]">{answered}</span> dari{" "}
+            <span className="font-medium text-[#24343C]">{answered}</span> dari{" "}
             {activeExamSession.questionIds.length} soal terjawab. Waktu terus berjalan sejak sesi
             dimulai.
           </p>
-          <div className="mt-3 flex items-center justify-between rounded-lg bg-[#F8FAFC] px-3 py-2 text-xs">
-            <span className="text-[#64748B]">Progres jawaban</span>
-            <span className="font-medium text-[#315E8A]">
+          <div className="mt-3 flex items-center justify-between rounded-lg bg-[#F4EEDF] px-3 py-2 text-xs">
+            <span className="text-[#6D6656]">Progres jawaban</span>
+            <span className="font-medium text-[#2E5A6B]">
               {Math.round((answered / activeExamSession.questionIds.length) * 100)}%
             </span>
           </div>
@@ -59,17 +59,17 @@ export function ExamStartButton() {
   }
 
   return (
-    <div className="overflow-hidden rounded-xl border border-[#D7E2EE] bg-white shadow-[0_20px_50px_-40px_rgba(23,33,43,0.5)]">
-      <div className="border-b border-[#D7E2EE] bg-[#F1F6FA] px-5 py-3">
-        <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#315E8A]">
+    <div className="overflow-hidden rounded-xl border border-[#D8D0BE] bg-[#FFFCF4] shadow-[0_20px_50px_-40px_rgba(23,33,43,0.5)]">
+      <div className="border-b border-[#D8D0BE] bg-[#E9EFE8] px-5 py-3">
+        <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#2E5A6B]">
           <Play className="h-3.5 w-3.5" aria-hidden="true" /> Siap dimulai
         </p>
       </div>
       <div className="p-5">
-        <p className="text-sm font-semibold text-[#17212B]">
+        <p className="text-sm font-semibold text-[#24343C]">
           Siap memulai simulasi {UAS_COMPREHENSIVE_BLUEPRINT.durationMinutes} menit?
         </p>
-        <p className="mt-1.5 text-sm text-[#64748B]">
+        <p className="mt-1.5 text-sm text-[#6D6656]">
           Timer mulai berjalan saat Anda menekan tombol. Jawaban tersimpan otomatis di browser
           sehingga aman jika halaman di-refresh.
         </p>
@@ -80,10 +80,10 @@ export function ExamStartButton() {
             { icon: Clock, label: "Menit", value: "120" },
             { icon: Timer, label: "Poin", value: String(totalPoints) },
           ].map((stat) => (
-            <div key={stat.label} className="rounded-lg border border-[#E5EAF0] bg-[#F8FAFC] p-2.5">
-              <stat.icon className="h-3.5 w-3.5 text-[#315E8A]" aria-hidden="true" />
-              <p className="mt-1 text-sm font-semibold text-[#17212B]">{stat.value}</p>
-              <p className="text-[10px] text-[#64748B]">{stat.label}</p>
+            <div key={stat.label} className="rounded-lg border border-[#E6DDCA] bg-[#F4EEDF] p-2.5">
+              <stat.icon className="h-3.5 w-3.5 text-[#2E5A6B]" aria-hidden="true" />
+              <p className="mt-1 text-sm font-semibold text-[#24343C]">{stat.value}</p>
+              <p className="text-[10px] text-[#6D6656]">{stat.label}</p>
             </div>
           ))}
         </dl>
@@ -94,7 +94,7 @@ export function ExamStartButton() {
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </Button>
-        <p className="mt-2 text-center text-[11px] text-[#94A3B8]">
+        <p className="mt-2 text-center text-[11px] text-[#9A9280]">
           Pastikan Anda siap mengerjakan selama 120 menit.
         </p>
       </div>

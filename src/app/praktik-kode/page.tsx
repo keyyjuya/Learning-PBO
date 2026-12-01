@@ -31,7 +31,7 @@ export default function PraktikKodePage() {
       <PageHeader
         eyebrow="Praktik Kode"
         title="Ruang Latihan Kode Java"
-        description="Baca, ubah, dan salin contoh kode Java dari seluruh modul. Tuliskan prediksi output Anda, lalu bandingkan dengan output diharapkan dan pembahasan langkah demi langkah."
+        description="Baca, ubah, dan salin contoh Java. Prediksi output, lalu bandingkan."
       />
       <div className="mx-auto max-w-[1280px] px-4 py-10 sm:px-6">
         <Alert variant="info" className="mb-6">

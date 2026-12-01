@@ -73,7 +73,7 @@ export function CodeChallengeCheckpointWidget({
       ) : null}
 
       <div>
-        <label htmlFor={`${checkpoint.id}-code`} className="text-xs font-medium text-[#64748B]">
+        <label htmlFor={`${checkpoint.id}-code`} className="text-xs font-medium text-[#6D6656]">
           Tulis solusi Java Anda (mode latihan — tidak dieksekusi)
         </label>
         <Textarea
@@ -97,11 +97,11 @@ export function CodeChallengeCheckpointWidget({
               {checkpoint.expectedOutput}
             </pre>
           </div>
-          <div className="rounded-md border border-[#E5EAF0] bg-white p-3">
-            <p className="mb-2 text-xs font-semibold text-[#17212B]">Rubrik penilaian mandiri</p>
+          <div className="rounded-md border border-[#E6DDCA] bg-[#FFFCF4] p-3">
+            <p className="mb-2 text-xs font-semibold text-[#24343C]">Rubrik penilaian mandiri</p>
             <ul className="space-y-1.5">
               {checkpoint.rubric.map((item, index) => (
-                <li key={index} className="flex gap-2 text-xs text-[#475569]">
+                <li key={index} className="flex gap-2 text-xs text-[#4A5560]">
                   <span aria-hidden="true">•</span>
                   <span>{item}</span>
                 </li>

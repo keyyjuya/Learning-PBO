@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Check, Copy } from "lucide-react";
+import { Check, Copy, Terminal } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const JAVA_KEYWORDS = [
@@ -37,13 +37,13 @@ function highlightLine(line: string): string {
   const escaped = escapeHtml(line);
   return escaped.replace(TOKEN_PATTERN, (match, ...rest) => {
     const groups = rest[rest.length - 1] as Record<string, string | undefined>;
-    if (groups.comment) return `<span class="italic text-[#7C8794]">${match}</span>`;
-    if (groups.string || groups.char) return `<span class="text-[#9CC7A8]">${match}</span>`;
-    if (groups.annotation) return `<span class="text-[#D8B77C]">${match}</span>`;
-    if (groups.number) return `<span class="text-[#D9A45B]">${match}</span>`;
+    if (groups.comment) return `<span class="italic text-[#7C8C87]">${match}</span>`;
+    if (groups.string || groups.char) return `<span class="text-[#A9D3A6]">${match}</span>`;
+    if (groups.annotation) return `<span class="text-[#E4C583]">${match}</span>`;
+    if (groups.number) return `<span class="text-[#E0AE67]">${match}</span>`;
     if (groups.word) {
-      if (JAVA_KEYWORDS.includes(match)) return `<span class="text-[#8FB6E0]">${match}</span>`;
-      if (/^[A-Z]/.test(match)) return `<span class="text-[#7FD1C8]">${match}</span>`;
+      if (JAVA_KEYWORDS.includes(match)) return `<span class="text-[#94BCE0]">${match}</span>`;
+      if (/^[A-Z]/.test(match)) return `<span class="text-[#84D2C4]">${match}</span>`;
     }
     return match;
   });
@@ -81,40 +81,47 @@ export function CodeBlock({
   }
 
   return (
-    <div
-      className={cn(
-        "overflow-hidden rounded-lg border border-[#1F2A36] bg-[#17212B]",
-        className
-      )}
-    >
-      <div className="flex items-center justify-between gap-3 border-b border-[#243240] px-3.5 py-2">
-        <span className="font-mono text-xs text-[#93A2B3]">{title ?? "Java"}</span>
-        <button
-          type="button"
-          onClick={handleCopy}
-          aria-label="Salin kode ke clipboard"
-          className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-[#2E3D4C] px-2 py-1 text-xs font-medium text-[#C7D2DE] transition-colors hover:bg-[#1E2A36]"
-        >
-          {copied ? (
-            <>
-              <Check className="h-3.5 w-3.5" aria-hidden="true" /> Tersalin
-            </>
-          ) : (
-            <>
-              <Copy className="h-3.5 w-3.5" aria-hidden="true" /> Salin
-            </>
-          )}
-        </button>
+    <div className={cn("chalkboard overflow-hidden rounded-xl shadow-[0_20px_50px_-38px_rgba(29,43,50,0.9)]", className)}>
+      <div className="flex items-center justify-between gap-3 border-b border-[#2b3d44] px-3.5 py-2">
+        <span className="flex min-w-0 items-center gap-2">
+          <span className="flex shrink-0 items-center gap-1.5" aria-hidden="true">
+            <span className="h-2.5 w-2.5 rounded-full bg-[#c4705f]" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[#d6b36b]" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[#7fa98a]" />
+          </span>
+          <span className="truncate font-mono text-xs text-[#a9b8b4]">{title ?? "Java"}</span>
+        </span>
+        <div className="flex shrink-0 items-center gap-2">
+          <span className="hidden items-center gap-1 rounded-full border border-[#33474e] bg-[#22333a] px-2 py-0.5 font-mono text-[10px] uppercase tracking-wide text-[#8fb0aa] sm:inline-flex">
+            <Terminal className="h-3 w-3" aria-hidden="true" /> Java
+          </span>
+          <button
+            type="button"
+            onClick={handleCopy}
+            aria-label="Salin kode ke clipboard"
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-[#33474e] px-2 py-1 text-xs font-medium text-[#c7d5d0] transition-colors hover:bg-[#22333a]"
+          >
+            {copied ? (
+              <>
+                <Check className="h-3.5 w-3.5 text-[#8fbf9a]" aria-hidden="true" /> Tersalin
+              </>
+            ) : (
+              <>
+                <Copy className="h-3.5 w-3.5" aria-hidden="true" /> Salin
+              </>
+            )}
+          </button>
+        </div>
       </div>
       <div className="overflow-auto" style={maxHeight ? { maxHeight } : undefined}>
-        <pre className="min-w-full text-[13px] leading-[1.7]">
-          <code className="block font-mono text-[#E3E9F0]">
+        <pre className="min-w-full text-[12.5px] leading-[1.75] sm:text-[13px]">
+          <code className="block font-mono text-[#E3E9E4]">
             {highlighted.map((line, index) => (
               <span key={index} className="flex">
                 {showLineNumbers ? (
                   <span
                     aria-hidden="true"
-                    className="select-none border-r border-[#243240] px-3 text-right text-[#5A6878]"
+                    className="select-none border-r border-[#2b3d44] px-3 text-right text-[#566a67]"
                     style={{ minWidth: "2.75rem" }}
                   >
                     {index + 1}

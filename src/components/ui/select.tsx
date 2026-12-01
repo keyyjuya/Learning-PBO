@@ -164,11 +164,11 @@ export function Select({
         <span
           id={labelId}
           className={cn(
-            "mb-1.5 flex items-center gap-1.5 text-xs font-medium text-[#64748B]",
+            "mb-1.5 flex items-center gap-1.5 text-xs font-medium text-[#6D6656]",
             hideLabel && "sr-only"
           )}
         >
-          {Icon ? <Icon className="h-3.5 w-3.5 text-[#315E8A]" aria-hidden="true" /> : null}
+          {Icon ? <Icon className="h-3.5 w-3.5 text-[#2E5A6B]" aria-hidden="true" /> : null}
           {label}
         </span>
       ) : null}
@@ -189,14 +189,14 @@ export function Select({
           onClick={() => (open ? setOpen(false) : openMenu())}
           onKeyDown={handleKeyDown}
           className={cn(
-            "flex h-9 w-full cursor-pointer items-center gap-2 rounded-md border border-[#E5EAF0] bg-white py-1 pl-3 pr-9 text-left text-sm text-[#17212B] shadow-[0_1px_1px_rgba(23,33,43,0.02)] transition-colors hover:border-[#CBD5E1] focus-visible:border-[#315E8A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#315E8A]/25 disabled:cursor-not-allowed disabled:opacity-50",
-            open && "border-[#315E8A] ring-2 ring-[#315E8A]/20",
+            "flex h-9 w-full cursor-pointer items-center gap-2 rounded-md border border-[#E6DDCA] bg-[#FFFCF4] py-1 pl-3 pr-9 text-left text-sm text-[#24343C] shadow-[0_1px_1px_rgba(23,33,43,0.02)] transition-colors hover:border-[#CBBFA8] focus-visible:border-[#2E5A6B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2E5A6B]/25 disabled:cursor-not-allowed disabled:opacity-50",
+            open && "border-[#2E5A6B] ring-2 ring-[#2E5A6B]/20",
             Icon && "pl-8"
           )}
         >
           {Icon ? (
             <Icon
-              className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#315E8A]"
+              className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#2E5A6B]"
               aria-hidden="true"
             />
           ) : null}
@@ -205,7 +205,7 @@ export function Select({
           </span>
           <ChevronDown
             className={cn(
-              "pointer-events-none absolute right-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#94A3B8] transition-transform duration-200",
+              "pointer-events-none absolute right-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#9A9280] transition-transform duration-200",
               open && "rotate-180"
             )}
             aria-hidden="true"
@@ -218,10 +218,10 @@ export function Select({
             id={listboxId}
             role="listbox"
             aria-labelledby={label ? labelId : undefined}
-            className="dropdown-pop absolute left-0 right-0 top-full z-50 mt-1 max-h-72 overflow-y-auto rounded-lg border border-[#E5EAF0] bg-white p-1 shadow-[0_18px_50px_-20px_rgba(23,33,43,0.35)]"
+            className="dropdown-pop absolute left-0 right-0 top-full z-50 mt-1 max-h-72 overflow-y-auto rounded-lg border border-[#E6DDCA] bg-[#FFFCF4] p-1 shadow-[0_18px_50px_-20px_rgba(23,33,43,0.35)]"
           >
             {options.length === 0 ? (
-              <p className="px-2.5 py-2 text-xs text-[#94A3B8]">Tidak ada pilihan.</p>
+              <p className="px-2.5 py-2 text-xs text-[#9A9280]">Tidak ada pilihan.</p>
             ) : (
               options.map((option, index) => {
                 const isSelected = index === selectedIndex;
@@ -240,7 +240,7 @@ export function Select({
                     onClick={() => commit(index)}
                     className={cn(
                       "flex w-full cursor-pointer items-start gap-2 rounded-md px-2.5 py-2 text-left text-sm transition-colors",
-                      isActive ? "bg-[#F1F6FA] text-[#315E8A]" : "text-[#17212B]",
+                      isActive ? "bg-[#E9EFE8] text-[#2E5A6B]" : "text-[#24343C]",
                       isSelected && "font-medium"
                     )}
                   >
@@ -248,7 +248,7 @@ export function Select({
                       {option.label}
                     </span>
                     {isSelected ? (
-                      <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#315E8A]" aria-hidden="true" />
+                      <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#2E5A6B]" aria-hidden="true" />
                     ) : null}
                   </button>
                 );
@@ -258,7 +258,7 @@ export function Select({
         ) : null}
       </div>
 
-      {hint ? <p className="mt-1 text-[11px] text-[#94A3B8]">{hint}</p> : null}
+      {hint ? <p className="mt-1 text-[11px] text-[#9A9280]">{hint}</p> : null}
     </div>
   );
 }

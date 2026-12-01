@@ -88,7 +88,7 @@ export function ProgressDashboardClient() {
 
   if (!hasHydrated) {
     return (
-      <div className="py-12 text-center text-sm text-[#64748B]">Memuat progres belajar...</div>
+      <div className="py-12 text-center text-sm text-[#6D6656]">Memuat progres belajar...</div>
     );
   }
 
@@ -102,21 +102,21 @@ export function ProgressDashboardClient() {
             label: "Bab selesai",
             value: `${completedChapters.length}/${ALL_CHAPTERS.length}`,
             hint: "Tandai bab selesai dari halaman materi",
-            tone: "bg-[#F1F6FA] text-[#315E8A]",
+            tone: "bg-[#E9EFE8] text-[#2E5A6B]",
           },
           {
             icon: CheckCircle2,
             label: "Checkpoint lulus",
             value: `${passedCheckpointCount}/${TOTAL_CHECKPOINTS}`,
             hint: "Checkpoint interaktif di tiap bab",
-            tone: "bg-[#EFF8F4] text-[#34765B]",
+            tone: "bg-[#EFF8F4] text-[#3F7A5E]",
           },
           {
             icon: ClipboardList,
             label: "Latihan dikerjakan",
             value: String(practiceList.length),
             hint: `Akurasi ${practiceAccuracy}% dari ${practiceGraded} soal dinilai`,
-            tone: "bg-[#F0F7F6] text-[#3F6B67]",
+            tone: "bg-[#EAF0E9] text-[#4A6E5E]",
           },
           {
             icon: Trophy,
@@ -128,14 +128,14 @@ export function ProgressDashboardClient() {
         ].map((stat) => (
           <div
             key={stat.label}
-            className="card-lift rounded-xl border border-[#E5EAF0] bg-white p-4 hover:border-[#CBD5E1]"
+            className="card-lift rounded-xl border border-[#E6DDCA] bg-[#FFFCF4] p-4 hover:border-[#CBBFA8]"
           >
             <span className={`flex h-9 w-9 items-center justify-center rounded-md ${stat.tone}`}>
               <stat.icon className="h-4.5 w-4.5" aria-hidden="true" />
             </span>
-            <p className="mt-3 text-2xl font-semibold text-[#17212B]">{stat.value}</p>
-            <p className="text-sm font-medium text-[#17212B]">{stat.label}</p>
-            <p className="mt-0.5 text-xs text-[#94A3B8]">{stat.hint}</p>
+            <p className="mt-3 text-2xl font-semibold text-[#24343C]">{stat.value}</p>
+            <p className="text-sm font-medium text-[#24343C]">{stat.label}</p>
+            <p className="mt-0.5 text-xs text-[#9A9280]">{stat.hint}</p>
           </div>
         ))}
       </div>
@@ -153,8 +153,8 @@ export function ProgressDashboardClient() {
               <Database className="h-3.5 w-3.5" aria-hidden="true" /> Data Lokal
             </TabsTrigger>
           </TabsList>
-          <p className="flex items-center gap-1.5 text-[11px] text-[#94A3B8]">
-            <ShieldCheck className="h-3.5 w-3.5 text-[#34765B]" aria-hidden="true" />
+          <p className="flex items-center gap-1.5 text-[11px] text-[#9A9280]">
+            <ShieldCheck className="h-3.5 w-3.5 text-[#3F7A5E]" aria-hidden="true" />
             Tersimpan lokal · pembaruan otomatis
           </p>
         </div>
@@ -162,10 +162,10 @@ export function ProgressDashboardClient() {
         <TabsContent value="ringkasan">
           <div className="grid gap-6 lg:grid-cols-[1.5fr_1fr]">
             {/* Chapter completion */}
-            <section className="rounded-xl border border-[#E5EAF0] bg-white p-5">
+            <section className="rounded-xl border border-[#E6DDCA] bg-[#FFFCF4] p-5">
               <div className="flex items-center justify-between">
-                <h2 className="flex items-center gap-2 text-sm font-semibold text-[#17212B]">
-                  <BarChart3 className="h-4 w-4 text-[#315E8A]" aria-hidden="true" /> Penyelesaian
+                <h2 className="flex items-center gap-2 text-sm font-semibold text-[#24343C]">
+                  <BarChart3 className="h-4 w-4 text-[#2E5A6B]" aria-hidden="true" /> Penyelesaian
                   Bab & Checkpoint
                 </h2>
                 <Button asChild variant="ghost" size="sm">
@@ -184,13 +184,13 @@ export function ProgressDashboardClient() {
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <Link
                           href={`/materi/${stat.chapter.slug}`}
-                          className="text-sm text-[#17212B] hover:text-[#315E8A]"
+                          className="text-sm text-[#24343C] hover:text-[#2E5A6B]"
                         >
                           Modul {stat.chapter.number} — {stat.chapter.title}
                         </Link>
                         <div className="flex items-center gap-2">
                           {stat.isCompleted ? <Badge variant="success">Selesai</Badge> : null}
-                          <span className="text-xs text-[#64748B]">
+                          <span className="text-xs text-[#6D6656]">
                             {stat.checkpointsPassed}/{stat.chapter.checkpoints.length}
                           </span>
                         </div>
@@ -204,13 +204,13 @@ export function ProgressDashboardClient() {
 
             {/* Weak areas + summary */}
             <div className="space-y-6">
-              <section className="rounded-xl border border-[#E5EAF0] bg-white p-5">
-                <h2 className="flex items-center gap-2 text-sm font-semibold text-[#17212B]">
+              <section className="rounded-xl border border-[#E6DDCA] bg-[#FFFCF4] p-5">
+                <h2 className="flex items-center gap-2 text-sm font-semibold text-[#24343C]">
                   <Target className="h-4 w-4 text-[#A66A2C]" aria-hidden="true" /> Area yang Perlu
                   Diperkuat
                 </h2>
                 {weakAreas.length === 0 ? (
-                  <p className="mt-3 text-sm leading-relaxed text-[#64748B]">
+                  <p className="mt-3 text-sm leading-relaxed text-[#6D6656]">
                     Belum ada data latihan yang cukup untuk menganalisis kelemahan. Kerjakan
                     beberapa soal per bab di Pusat Latihan.
                   </p>
@@ -236,28 +236,28 @@ export function ProgressDashboardClient() {
                 </Button>
               </section>
 
-              <section className="rounded-xl border border-[#E5EAF0] bg-white p-5">
-                <h2 className="text-sm font-semibold text-[#17212B]">Ringkasan Latihan</h2>
+              <section className="rounded-xl border border-[#E6DDCA] bg-[#FFFCF4] p-5">
+                <h2 className="text-sm font-semibold text-[#24343C]">Ringkasan Latihan</h2>
                 <dl className="mt-3 space-y-2 text-sm">
                   <div className="flex items-center justify-between">
-                    <dt className="text-[#64748B]">Soal dinilai otomatis</dt>
-                    <dd className="font-medium text-[#17212B]">{practiceGraded}</dd>
+                    <dt className="text-[#6D6656]">Soal dinilai otomatis</dt>
+                    <dd className="font-medium text-[#24343C]">{practiceGraded}</dd>
                   </div>
                   <div className="flex items-center justify-between">
-                    <dt className="text-[#64748B]">Jawaban benar</dt>
-                    <dd className="font-medium text-[#34765B]">{practiceCorrect}</dd>
+                    <dt className="text-[#6D6656]">Jawaban benar</dt>
+                    <dd className="font-medium text-[#3F7A5E]">{practiceCorrect}</dd>
                   </div>
                   <div className="flex items-center justify-between">
-                    <dt className="text-[#64748B]">Jawaban salah</dt>
+                    <dt className="text-[#6D6656]">Jawaban salah</dt>
                     <dd className="font-medium text-[#B64A4A]">{practiceWrong}</dd>
                   </div>
-                  <div className="flex items-center justify-between border-t border-[#EEF2F6] pt-2">
-                    <dt className="text-[#64748B]">Bab disimpan</dt>
-                    <dd className="font-medium text-[#17212B]">{bookmarkedChapters.length}</dd>
+                  <div className="flex items-center justify-between border-t border-[#EFE7D6] pt-2">
+                    <dt className="text-[#6D6656]">Bab disimpan</dt>
+                    <dd className="font-medium text-[#24343C]">{bookmarkedChapters.length}</dd>
                   </div>
                   <div className="flex items-center justify-between">
-                    <dt className="text-[#64748B]">Soal disimpan</dt>
-                    <dd className="font-medium text-[#17212B]">{bookmarkedQuestions.length}</dd>
+                    <dt className="text-[#6D6656]">Soal disimpan</dt>
+                    <dd className="font-medium text-[#24343C]">{bookmarkedQuestions.length}</dd>
                   </div>
                 </dl>
               </section>
@@ -266,14 +266,14 @@ export function ProgressDashboardClient() {
         </TabsContent>
 
         <TabsContent value="riwayat">
-          <section className="rounded-xl border border-[#E5EAF0] bg-white p-5">
+          <section className="rounded-xl border border-[#E6DDCA] bg-[#FFFCF4] p-5">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <h2 className="flex items-center gap-2 text-sm font-semibold text-[#17212B]">
-                  <History className="h-4 w-4 text-[#315E8A]" aria-hidden="true" /> Riwayat
+                <h2 className="flex items-center gap-2 text-sm font-semibold text-[#24343C]">
+                  <History className="h-4 w-4 text-[#2E5A6B]" aria-hidden="true" /> Riwayat
                   Simulasi UAS
                 </h2>
-                <p className="mt-1 text-xs text-[#64748B]">
+                <p className="mt-1 text-xs text-[#6D6656]">
                   {examHistory.length} sesi tersimpan
                   {bestExam !== null ? ` · skor objektif terbaik ${bestExam}%` : ""}
                 </p>
@@ -294,11 +294,11 @@ export function ProgressDashboardClient() {
             </div>
 
             {examHistory.length === 0 ? (
-              <div className="mt-4 rounded-lg border border-dashed border-[#E5EAF0] bg-[#F8FAFC] p-8 text-center">
-                <span className="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-[#F1F6FA] text-[#315E8A]">
+              <div className="mt-4 rounded-lg border border-dashed border-[#E6DDCA] bg-[#F4EEDF] p-8 text-center">
+                <span className="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-[#E9EFE8] text-[#2E5A6B]">
                   <Trophy className="h-5 w-5" aria-hidden="true" />
                 </span>
-                <p className="mt-3 text-sm text-[#64748B]">
+                <p className="mt-3 text-sm text-[#6D6656]">
                   Belum ada simulasi yang diselesaikan. Uji kesiapan Anda dengan paket 40 soal.
                 </p>
                 <Button asChild size="sm" className="mt-3">
@@ -309,7 +309,7 @@ export function ProgressDashboardClient() {
               <div className="mt-4 overflow-x-auto">
                 <table className="w-full min-w-[560px] border-collapse text-sm">
                   <thead>
-                    <tr className="border-b border-[#E5EAF0] text-left text-xs uppercase tracking-wide text-[#64748B]">
+                    <tr className="border-b border-[#E6DDCA] text-left text-xs uppercase tracking-wide text-[#6D6656]">
                       <th className="px-2 py-2 font-medium">Tanggal</th>
                       <th className="px-2 py-2 font-medium">Skor objektif</th>
                       <th className="px-2 py-2 font-medium">Benar</th>
@@ -319,8 +319,8 @@ export function ProgressDashboardClient() {
                   </thead>
                   <tbody>
                     {sortedHistory.map((result) => (
-                      <tr key={result.id} className="border-b border-[#EEF2F6] last:border-0">
-                        <td className="px-2 py-2.5 text-[#17212B]">
+                      <tr key={result.id} className="border-b border-[#EFE7D6] last:border-0">
+                        <td className="px-2 py-2.5 text-[#24343C]">
                           {new Date(result.submittedAt).toLocaleString("id-ID", {
                             dateStyle: "medium",
                             timeStyle: "short",
@@ -339,10 +339,10 @@ export function ProgressDashboardClient() {
                             {result.percentageAuto}%
                           </Badge>
                         </td>
-                        <td className="px-2 py-2.5 text-[#64748B]">
+                        <td className="px-2 py-2.5 text-[#6D6656]">
                           {result.autoCorrectCount}/{result.autoGradedCount}
                         </td>
-                        <td className="px-2 py-2.5 text-[#64748B]">
+                        <td className="px-2 py-2.5 text-[#6D6656]">
                           {Math.round(result.durationUsedSeconds / 60)} menit
                         </td>
                         <td className="px-2 py-2.5">

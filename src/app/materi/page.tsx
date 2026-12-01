@@ -23,7 +23,7 @@ export default function MateriPage() {
       <PageHeader
         eyebrow="Materi"
         title="Delapan bab Pemrograman Berorientasi Objek"
-        description="Setiap bab memuat tujuan pembelajaran, rangkuman konsep, contoh kode Java dengan telusur, diagram, kesalahan umum, checkpoint interaktif, dan ringkasan. Materi mengikuti isi modul asli."
+        description="Delapan bab PBO: rangkuman singkat, demo kode, dan latihan tiap bab."
       >
         <div className="flex flex-wrap items-center gap-2">
           <Badge variant="default">{ALL_CHAPTERS.length} modul</Badge>

@@ -62,7 +62,7 @@ export function CompleteCodeCheckpointWidget({
           <div key={blank.id}>
             <label
               htmlFor={`${checkpoint.id}-${blank.id}`}
-              className="text-xs font-medium text-[#64748B]"
+              className="text-xs font-medium text-[#6D6656]"
             >
               {blank.label}
             </label>

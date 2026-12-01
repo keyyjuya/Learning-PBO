@@ -87,8 +87,8 @@ export function JavaCodePractice({ snippets, title }: JavaCodePracticeProps) {
             className={cn(
               "cursor-pointer rounded-md border px-3 py-1.5 text-xs font-medium transition-colors",
               snippet.id === active.id
-                ? "border-[#315E8A] bg-[#F1F6FA] text-[#315E8A]"
-                : "border-[#E5EAF0] bg-white text-[#64748B] hover:border-[#CBD5E1] hover:text-[#17212B]"
+                ? "border-[#2E5A6B] bg-[#E9EFE8] text-[#2E5A6B]"
+                : "border-[#E6DDCA] bg-[#FFFCF4] text-[#6D6656] hover:border-[#CBBFA8] hover:text-[#24343C]"
             )}
           >
             {snippet.title}
@@ -160,23 +160,23 @@ export function JavaCodePractice({ snippets, title }: JavaCodePracticeProps) {
         </div>
 
         <div className="space-y-4">
-          <div className="rounded-lg border border-[#E5EAF0] bg-[#F8FAFC] p-4">
+          <div className="rounded-lg border border-[#E6DDCA] bg-[#F4EEDF] p-4">
             <div className="flex items-start gap-2.5">
-              <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#315E8A]" aria-hidden="true" />
-              <p className="text-xs leading-relaxed text-[#475569]">
+              <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#2E5A6B]" aria-hidden="true" />
+              <p className="text-xs leading-relaxed text-[#4A5560]">
                 PBOVERSE adalah aplikasi frontend-only, sehingga editor ini adalah{" "}
-                <strong className="font-semibold text-[#17212B]">Code Practice</strong>, bukan
+                <strong className="font-semibold text-[#24343C]">Code Practice</strong>, bukan
                 runtime Java. Kode tidak dieksekusi di browser dan tidak ada hasil kompilasi
                 palsu.
               </p>
             </div>
           </div>
 
-          <div className="rounded-lg border border-[#E5EAF0] bg-white p-4">
-            <h3 className="text-sm font-semibold text-[#17212B]">{active.description}</h3>
+          <div className="rounded-lg border border-[#E6DDCA] bg-[#FFFCF4] p-4">
+            <h3 className="text-sm font-semibold text-[#24343C]">{active.description}</h3>
             <label
               htmlFor="prediksi-output"
-              className="mt-4 block text-xs font-medium text-[#64748B]"
+              className="mt-4 block text-xs font-medium text-[#6D6656]"
             >
               Prediksi output yang akan tercetak
             </label>
@@ -247,7 +247,7 @@ export function JavaCodePractice({ snippets, title }: JavaCodePracticeProps) {
             {showWalkthrough ? (
               <ol className="mt-3 space-y-2">
                 {active.walkthrough.map((step, index) => (
-                  <li key={index} className="flex gap-2 text-xs leading-relaxed text-[#475569]">
+                  <li key={index} className="flex gap-2 text-xs leading-relaxed text-[#4A5560]">
                     <Badge variant="secondary" className="mt-0.5 shrink-0">
                       {index + 1}
                     </Badge>
@@ -259,7 +259,7 @@ export function JavaCodePractice({ snippets, title }: JavaCodePracticeProps) {
           </div>
 
           {!editorMounted ? (
-            <p className="text-xs text-[#94A3B8]">Menyiapkan Monaco Editor…</p>
+            <p className="text-xs text-[#9A9280]">Menyiapkan Monaco Editor…</p>
           ) : null}
         </div>
       </div>

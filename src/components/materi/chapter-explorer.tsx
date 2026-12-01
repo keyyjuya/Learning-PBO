@@ -118,15 +118,15 @@ export function ChapterExplorer({ chapters }: ChapterExplorerProps) {
 
   return (
     <div>
-      <div className="rounded-xl border border-[#E5EAF0] bg-white p-4 shadow-[0_1px_2px_rgba(23,33,43,0.03)]">
+      <div className="rounded-xl border border-[#E6DDCA] bg-[#FFFCF4] p-4 shadow-[0_1px_2px_rgba(23,33,43,0.03)]">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-end">
           <div className="flex-1">
-            <label htmlFor="cari-bab" className="mb-1.5 block text-xs font-medium text-[#64748B]">
+            <label htmlFor="cari-bab" className="mb-1.5 block text-xs font-medium text-[#6D6656]">
               Cari modul
             </label>
             <div className="relative">
               <Search
-                className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#94A3B8]"
+                className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#9A9280]"
                 aria-hidden="true"
               />
               <input
@@ -134,7 +134,7 @@ export function ChapterExplorer({ chapters }: ChapterExplorerProps) {
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder="Cari judul atau kata kunci, mis. inheritance…"
-                className="h-9 w-full rounded-md border border-[#E5EAF0] bg-white pl-9 pr-3 text-sm text-[#17212B] placeholder:text-[#94A3B8] transition-colors hover:border-[#CBD5E1] focus-visible:border-[#315E8A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#315E8A]/25"
+                className="h-9 w-full rounded-md border border-[#E6DDCA] bg-[#FFFCF4] pl-9 pr-3 text-sm text-[#24343C] placeholder:text-[#9A9280] transition-colors hover:border-[#CBBFA8] focus-visible:border-[#2E5A6B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2E5A6B]/25"
               />
             </div>
           </div>
@@ -168,12 +168,12 @@ export function ChapterExplorer({ chapters }: ChapterExplorerProps) {
           </div>
         </div>
 
-        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[#EEF2F6] pt-3">
-          <p className="text-xs text-[#64748B]">
-            Menampilkan <span className="font-semibold text-[#17212B]">{items.length}</span> dari{" "}
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[#EFE7D6] pt-3">
+          <p className="text-xs text-[#6D6656]">
+            Menampilkan <span className="font-semibold text-[#24343C]">{items.length}</span> dari{" "}
             {chapters.length} modul
             {hasHydrated ? (
-              <span className="text-[#94A3B8]"> · {completedCount} selesai</span>
+              <span className="text-[#9A9280]"> · {completedCount} selesai</span>
             ) : null}
           </p>
           {query || status !== "all" || sort !== "default" ? (
@@ -194,9 +194,9 @@ export function ChapterExplorer({ chapters }: ChapterExplorerProps) {
       </div>
 
       {items.length === 0 ? (
-        <div className="mt-6 rounded-xl border border-dashed border-[#E5EAF0] bg-[#F8FAFC] p-10 text-center">
-          <p className="text-sm font-medium text-[#17212B]">Tidak ada modul yang cocok</p>
-          <p className="mt-1 text-sm text-[#64748B]">
+        <div className="mt-6 rounded-xl border border-dashed border-[#E6DDCA] bg-[#F4EEDF] p-10 text-center">
+          <p className="text-sm font-medium text-[#24343C]">Tidak ada modul yang cocok</p>
+          <p className="mt-1 text-sm text-[#6D6656]">
             Coba ubah kata kunci atau filter status yang Anda pilih.
           </p>
         </div>
@@ -206,18 +206,18 @@ export function ChapterExplorer({ chapters }: ChapterExplorerProps) {
             <li key={chapter.id}>
               <Link
                 href={`/materi/${chapter.slug}`}
-                className="group card-lift relative flex h-full flex-col overflow-hidden rounded-xl border border-[#E5EAF0] bg-white p-5 hover:border-[#9DB8D2]"
+                className="group card-lift relative flex h-full flex-col overflow-hidden rounded-xl border border-[#E6DDCA] bg-[#FFFCF4] p-5 hover:border-[#C9B891]"
               >
                 <span
                   className={cn(
-                    "absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 bg-gradient-to-r from-[#315E8A] to-[#4F827D] transition-transform duration-300 group-hover:scale-x-100",
+                    "absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 bg-gradient-to-r from-[#2E5A6B] to-[#5C7F6D] transition-transform duration-300 group-hover:scale-x-100",
                     progress > 0 && "scale-x-100"
                   )}
                   aria-hidden="true"
                 />
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-center gap-2.5">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#F1F6FA] text-sm font-semibold text-[#315E8A]">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#E9EFE8] text-sm font-semibold text-[#2E5A6B]">
                       {String(chapter.number).padStart(2, "0")}
                     </span>
                     <div className="flex flex-wrap items-center gap-1.5">
@@ -231,22 +231,22 @@ export function ChapterExplorer({ chapters }: ChapterExplorerProps) {
                         <Badge variant="secondary">Belum dimulai</Badge>
                       )}
                       {isBookmarked ? (
-                        <span className="inline-flex items-center gap-1 text-[11px] text-[#315E8A]">
+                        <span className="inline-flex items-center gap-1 text-[11px] text-[#2E5A6B]">
                           <Bookmark className="h-3 w-3 fill-current" aria-hidden="true" /> Disimpan
                         </span>
                       ) : null}
                     </div>
                   </div>
                   <ArrowRight
-                    className="mt-1 h-4 w-4 shrink-0 text-[#CBD5E1] transition-transform group-hover:translate-x-0.5 group-hover:text-[#315E8A]"
+                    className="mt-1 h-4 w-4 shrink-0 text-[#CBBFA8] transition-transform group-hover:translate-x-0.5 group-hover:text-[#2E5A6B]"
                     aria-hidden="true"
                   />
                 </div>
 
-                <h2 className="mt-3.5 text-base font-semibold leading-snug text-[#17212B] group-hover:text-[#315E8A]">
+                <h2 className="mt-3.5 text-base font-semibold leading-snug text-[#24343C] group-hover:text-[#2E5A6B]">
                   {chapter.title}
                 </h2>
-                <p className="mt-1.5 flex-1 text-sm leading-relaxed text-[#64748B]">
+                <p className="mt-1.5 flex-1 text-sm leading-relaxed text-[#6D6656]">
                   {chapter.subtitle}
                 </p>
 
@@ -263,11 +263,11 @@ export function ChapterExplorer({ chapters }: ChapterExplorerProps) {
                 </div>
 
                 <div className="mt-3">
-                  <div className="mb-1 flex items-center justify-between text-[11px] text-[#94A3B8]">
+                  <div className="mb-1 flex items-center justify-between text-[11px] text-[#9A9280]">
                     <span>
                       {passed}/{chapter.checkpoints.length} checkpoint lulus
                     </span>
-                    <span className="font-medium text-[#315E8A]">{isCompleted ? 100 : progress}%</span>
+                    <span className="font-medium text-[#2E5A6B]">{isCompleted ? 100 : progress}%</span>
                   </div>
                   <Progress value={isCompleted ? 100 : progress} className="h-1.5" />
                 </div>

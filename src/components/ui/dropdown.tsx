@@ -95,8 +95,8 @@ export function Dropdown({
         aria-label={ariaLabel ?? label}
         onClick={() => setOpen((value) => !value)}
         className={cn(
-          "inline-flex cursor-pointer items-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-medium text-[#64748B] transition-colors hover:bg-[#F8FAFC] hover:text-[#17212B]",
-          open && "bg-[#F1F6FA] text-[#315E8A]",
+          "inline-flex cursor-pointer items-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-medium text-[#6D6656] transition-colors hover:bg-[#F4EEDF] hover:text-[#24343C]",
+          open && "bg-[#E9EFE8] text-[#2E5A6B]",
           triggerClassName
         )}
       >
@@ -116,7 +116,7 @@ export function Dropdown({
           role="group"
           aria-label={panelLabel ?? label}
           className={cn(
-            "absolute top-full z-50 mt-2 origin-top overflow-hidden rounded-xl border border-[#E5EAF0] bg-white p-2 shadow-[0_18px_50px_-20px_rgba(23,33,43,0.35)]",
+            "absolute top-full z-50 mt-2 origin-top overflow-hidden rounded-xl border border-[#E6DDCA] bg-[#FFFCF4] p-2 shadow-[0_18px_50px_-20px_rgba(23,33,43,0.35)]",
             align === "right" ? "right-0" : "left-0",
             panelClassName
           )}

@@ -87,7 +87,7 @@ export function ExamResultClient() {
   if (!hasHydrated) {
     return (
       <div className="mx-auto max-w-[1280px] px-4 py-16 text-center sm:px-6">
-        <p className="text-sm text-[#64748B]">Memuat hasil simulasi…</p>
+        <p className="text-sm text-[#6D6656]">Memuat hasil simulasi…</p>
       </div>
     );
   }
@@ -96,8 +96,8 @@ export function ExamResultClient() {
     return (
       <div className="mx-auto max-w-[1280px] px-4 py-16 sm:px-6">
         <div className="mx-auto max-w-xl text-center">
-          <h1 className="text-2xl font-semibold text-[#17212B]">Hasil tidak ditemukan</h1>
-          <p className="mt-2 text-sm text-[#64748B]">
+          <h1 className="text-2xl font-semibold text-[#24343C]">Hasil tidak ditemukan</h1>
+          <p className="mt-2 text-sm text-[#6D6656]">
             Hasil simulasi dengan ID <span className="font-mono">{resultId}</span> tidak tersedia
             di penyimpanan browser ini. Mungkin Anda menghapus data progres atau membuka tautan dari
             perangkat lain.
@@ -134,13 +134,13 @@ export function ExamResultClient() {
     <div className="mx-auto max-w-[1280px] px-4 py-10 sm:px-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#315E8A]">
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#2E5A6B]">
             Hasil Simulasi
           </p>
-          <h1 className="mt-2 text-2xl font-semibold tracking-tight text-[#17212B] sm:text-3xl">
+          <h1 className="mt-2 text-2xl font-semibold tracking-tight text-[#24343C] sm:text-3xl">
             {result.title}
           </h1>
-          <p className="mt-1 text-sm text-[#64748B]">
+          <p className="mt-1 text-sm text-[#6D6656]">
             Dikumpulkan pada{" "}
             {new Date(result.submittedAt).toLocaleString("id-ID", {
               dateStyle: "long",
@@ -164,46 +164,46 @@ export function ExamResultClient() {
 
       {/* Score overview */}
       <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="rounded-lg border border-[#D7E2EE] bg-[#F1F6FA] p-5">
-          <p className="flex items-center gap-1.5 text-xs font-medium text-[#315E8A]">
+        <div className="rounded-lg border border-[#D8D0BE] bg-[#E9EFE8] p-5">
+          <p className="flex items-center gap-1.5 text-xs font-medium text-[#2E5A6B]">
             <Trophy className="h-3.5 w-3.5" aria-hidden="true" /> Skor akhir (rubrik mandiri)
           </p>
-          <p className="mt-2 text-3xl font-semibold text-[#17212B]">{finalPercentage}%</p>
-          <p className="mt-1 text-xs text-[#64748B]">
+          <p className="mt-2 text-3xl font-semibold text-[#24343C]">{finalPercentage}%</p>
+          <p className="mt-1 text-xs text-[#6D6656]">
             {finalEarned} / {result.maxTotalPoints} poin
           </p>
         </div>
-        <div className="rounded-lg border border-[#E5EAF0] bg-white p-5">
-          <p className="flex items-center gap-1.5 text-xs font-medium text-[#64748B]">
-            <CheckCircle2 className="h-3.5 w-3.5 text-[#34765B]" aria-hidden="true" /> Objektif
+        <div className="rounded-lg border border-[#E6DDCA] bg-[#FFFCF4] p-5">
+          <p className="flex items-center gap-1.5 text-xs font-medium text-[#6D6656]">
+            <CheckCircle2 className="h-3.5 w-3.5 text-[#3F7A5E]" aria-hidden="true" /> Objektif
             otomatis
           </p>
-          <p className="mt-2 text-3xl font-semibold text-[#17212B]">{autoPercentage}%</p>
-          <p className="mt-1 text-xs text-[#64748B]">
+          <p className="mt-2 text-3xl font-semibold text-[#24343C]">{autoPercentage}%</p>
+          <p className="mt-1 text-xs text-[#6D6656]">
             {result.autoCorrectCount} / {result.autoGradedCount} soal benar ·{" "}
             {result.earnedAutoPoints}/{result.maxAutoPoints} poin
           </p>
         </div>
-        <div className="rounded-lg border border-[#E5EAF0] bg-white p-5">
-          <p className="flex items-center gap-1.5 text-xs font-medium text-[#64748B]">
-            <FileText className="h-3.5 w-3.5 text-[#4F827D]" aria-hidden="true" /> Evaluasi rubrik
+        <div className="rounded-lg border border-[#E6DDCA] bg-[#FFFCF4] p-5">
+          <p className="flex items-center gap-1.5 text-xs font-medium text-[#6D6656]">
+            <FileText className="h-3.5 w-3.5 text-[#5C7F6D]" aria-hidden="true" /> Evaluasi rubrik
           </p>
-          <p className="mt-2 text-3xl font-semibold text-[#17212B]">
+          <p className="mt-2 text-3xl font-semibold text-[#24343C]">
             {manualScores}
-            <span className="text-base font-normal text-[#64748B]">/{manualTotal}</span>
+            <span className="text-base font-normal text-[#6D6656]">/{manualTotal}</span>
           </p>
-          <p className="mt-1 text-xs text-[#64748B]">
+          <p className="mt-1 text-xs text-[#6D6656]">
             {result.manualReviewCount} soal uraian & implementasi
           </p>
         </div>
-        <div className="rounded-lg border border-[#E5EAF0] bg-white p-5">
-          <p className="flex items-center gap-1.5 text-xs font-medium text-[#64748B]">
+        <div className="rounded-lg border border-[#E6DDCA] bg-[#FFFCF4] p-5">
+          <p className="flex items-center gap-1.5 text-xs font-medium text-[#6D6656]">
             <Clock className="h-3.5 w-3.5 text-[#A66A2C]" aria-hidden="true" /> Waktu pengerjaan
           </p>
-          <p className="mt-2 text-3xl font-semibold text-[#17212B]">
+          <p className="mt-2 text-3xl font-semibold text-[#24343C]">
             {formatDurationMinutes(result.durationUsedSeconds)}
           </p>
-          <p className="mt-1 text-xs text-[#64748B]">dari 120 menit</p>
+          <p className="mt-1 text-xs text-[#6D6656]">dari 120 menit</p>
         </div>
       </div>
 
@@ -214,7 +214,7 @@ export function ExamResultClient() {
 
       {/* Chapter breakdown */}
       <section className="mt-8">
-        <h2 className="text-lg font-semibold text-[#17212B]">Analisis Penguasaan per Bab</h2>
+        <h2 className="text-lg font-semibold text-[#24343C]">Analisis Penguasaan per Bab</h2>
         <div className="mt-4 grid gap-3 sm:grid-cols-2">
           {result.chapterBreakdown.map((chapter) => {
             const pct =
@@ -224,10 +224,10 @@ export function ExamResultClient() {
             return (
               <div
                 key={chapter.chapterId}
-                className="rounded-lg border border-[#E5EAF0] bg-white p-4"
+                className="rounded-lg border border-[#E6DDCA] bg-[#FFFCF4] p-4"
               >
                 <div className="flex items-center justify-between gap-3">
-                  <p className="text-sm font-medium text-[#17212B]">
+                  <p className="text-sm font-medium text-[#24343C]">
                     Modul {chapter.chapterNumber}
                   </p>
                   <Badge variant={pct >= 75 ? "success" : pct >= 50 ? "warning" : "error"}>
@@ -235,7 +235,7 @@ export function ExamResultClient() {
                   </Badge>
                 </div>
                 <Progress value={pct} className="mt-2" />
-                <p className="mt-1.5 text-xs text-[#64748B]">
+                <p className="mt-1.5 text-xs text-[#6D6656]">
                   {chapter.autoCorrect}/{chapter.autoGradedQuestions} soal objektif benar ·{" "}
                   {chapter.earnedPoints}/{chapter.maxPoints} poin otomatis
                 </p>
@@ -248,7 +248,7 @@ export function ExamResultClient() {
       {/* Review */}
       <section className="mt-10">
         <div className="flex flex-wrap items-end justify-between gap-3">
-          <h2 className="text-lg font-semibold text-[#17212B]">Pembahasan Jawaban</h2>
+          <h2 className="text-lg font-semibold text-[#24343C]">Pembahasan Jawaban</h2>
           <div className="flex flex-wrap items-end gap-2">
             {showReview ? (
               <Select
@@ -279,7 +279,7 @@ export function ExamResultClient() {
         {showReview ? (
           <div className="mt-4 space-y-4">
             {reviewQuestions.length === 0 ? (
-              <p className="rounded-lg border border-dashed border-[#E5EAF0] bg-[#F8FAFC] p-8 text-center text-sm text-[#64748B]">
+              <p className="rounded-lg border border-dashed border-[#E6DDCA] bg-[#F4EEDF] p-8 text-center text-sm text-[#6D6656]">
                 Tidak ada soal pada filter ini.
               </p>
             ) : null}
@@ -292,31 +292,31 @@ export function ExamResultClient() {
               return (
                 <article
                   key={question.id}
-                  className="rounded-lg border border-[#E5EAF0] bg-white p-4 sm:p-5"
+                  className="rounded-lg border border-[#E6DDCA] bg-[#FFFCF4] p-4 sm:p-5"
                 >
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <div className="flex items-center gap-2">
                       {objective ? (
                         correct ? (
                           <CheckCircle2
-                            className="h-5 w-5 text-[#34765B]"
+                            className="h-5 w-5 text-[#3F7A5E]"
                             aria-label="Benar"
                           />
                         ) : (
                           <Circle className="h-5 w-5 text-[#B64A4A]" aria-label="Salah" />
                         )
                       ) : (
-                        <Circle className="h-5 w-5 text-[#94A3B8]" aria-label="Perlu evaluasi" />
+                        <Circle className="h-5 w-5 text-[#9A9280]" aria-label="Perlu evaluasi" />
                       )}
-                      <h3 className="text-sm font-semibold text-[#17212B]">
+                      <h3 className="text-sm font-semibold text-[#24343C]">
                         Soal {index + 1}
-                        <span className="ml-2 text-xs font-normal text-[#94A3B8]">
+                        <span className="ml-2 text-xs font-normal text-[#9A9280]">
                           {question.id}
                         </span>
                       </h3>
                     </div>
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="text-xs text-[#94A3B8]">{question.points} poin</span>
+                      <span className="text-xs text-[#9A9280]">{question.points} poin</span>
                       {answer?.flagged ? <Badge variant="warning">Ditandai</Badge> : null}
                     </div>
                   </div>
@@ -325,16 +325,16 @@ export function ExamResultClient() {
                     <QuestionBadges question={question} />
                   </div>
 
-                  <p className="mt-3 text-sm leading-relaxed text-[#17212B]">{question.question}</p>
+                  <p className="mt-3 text-sm leading-relaxed text-[#24343C]">{question.question}</p>
                   {question.code ? (
                     <div className="mt-3">
                       <CodeBlock code={question.code} title="Kode soal" maxHeight={300} />
                     </div>
                   ) : null}
 
-                  <div className="mt-3 rounded-md border border-[#E5EAF0] bg-[#F8FAFC] px-3 py-2">
-                    <p className="text-xs font-medium text-[#64748B]">Jawaban Anda</p>
-                    <p className="mt-1 whitespace-pre-wrap font-mono text-xs text-[#17212B]">
+                  <div className="mt-3 rounded-md border border-[#E6DDCA] bg-[#F4EEDF] px-3 py-2">
+                    <p className="text-xs font-medium text-[#6D6656]">Jawaban Anda</p>
+                    <p className="mt-1 whitespace-pre-wrap font-mono text-xs text-[#24343C]">
                       {userAnswer}
                     </p>
                   </div>

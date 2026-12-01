@@ -14,7 +14,7 @@ export default function DashboardPage() {
       <PageHeader
         eyebrow="Dashboard"
         title="Ringkasan belajar Anda"
-        description="Pantau bab yang sedang dipelajari, checkpoint yang lulus, serta kesiapan simulasi UAS. Progres hanya tersimpan di browser ini."
+        description="Pantau bab, checkpoint, dan kesiapan UAS. Data tersimpan di browser ini."
       />
       <div className="mx-auto max-w-[1280px] px-4 py-10 sm:px-6">
         <DashboardClient />

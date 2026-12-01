@@ -42,7 +42,7 @@ export default async function ChapterExercisePage({
       <PageHeader
         eyebrow={`Latihan Modul ${String(chapter.number).padStart(2, "0")}`}
         title={chapter.title}
-        description={`Latihan soal khusus bab ini. Bandingkan juga dengan materi bab untuk memperkuat pemahaman konsep.`}
+        description="Latihan khusus bab ini, lengkap dengan pembahasan."
       >
         <div className="flex flex-wrap gap-2">
           <Button asChild variant="secondary" size="sm">

@@ -13,7 +13,7 @@ export default function HasilPage() {
     <Suspense
       fallback={
         <div className="mx-auto max-w-[1280px] px-4 py-16 text-center sm:px-6">
-          <p className="text-sm text-[#64748B]">Memuat hasil simulasi...</p>
+          <p className="text-sm text-[#6D6656]">Memuat hasil simulasi...</p>
         </div>
       }
     >

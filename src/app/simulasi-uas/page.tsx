@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     "Paket simulasi UAS komprehensif 40 soal, 120 menit, mencakup Modul 1–8 dengan penilaian otomatis dan evaluasi rubrik.",
 };
 
-const COMPOSITION_COLORS = ["#315E8A", "#3F6B8F", "#4F827D", "#6E93A8", "#8FAEA6", "#A9BED4"];
+const COMPOSITION_COLORS = ["#2E5A6B", "#3F6B8F", "#5C7F6D", "#6E93A8", "#8FAEA6", "#A9BED4"];
 
 const FLOW = [
   { icon: ClipboardCheck, title: "Baca aturan", description: "Pahami durasi, komposisi, dan cara penilaian." },
@@ -99,10 +99,10 @@ export default function SimulasiUasPage() {
       <div className="mx-auto max-w-[1280px] px-4 py-10 sm:px-6">
         <div className="grid gap-8 lg:grid-cols-[1.5fr_1fr]">
           <div className="space-y-6">
-            <section className="rounded-xl border border-[#E5EAF0] bg-white p-5 shadow-[0_1px_2px_rgba(23,33,43,0.03)]">
+            <section className="rounded-xl border border-[#E6DDCA] bg-[#FFFCF4] p-5 shadow-[0_1px_2px_rgba(23,33,43,0.03)]">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h2 className="text-lg font-semibold text-[#17212B]">Komposisi Paket</h2>
-                <span className="text-xs text-[#64748B]">
+                <h2 className="text-lg font-semibold text-[#24343C]">Komposisi Paket</h2>
+                <span className="text-xs text-[#6D6656]">
                   {UAS_QUESTIONS.length} soal · {formatDurationMinutes(UAS_SIMULATION_DURATION_SECONDS)}
                 </span>
               </div>
@@ -125,7 +125,7 @@ export default function SimulasiUasPage() {
                 {UAS_COMPREHENSIVE_BLUEPRINT.composition.map((row, index) => (
                   <li
                     key={row.label}
-                    className="flex items-start gap-2.5 rounded-lg border border-[#EEF2F6] bg-[#F8FAFC] p-3"
+                    className="flex items-start gap-2.5 rounded-lg border border-[#EFE7D6] bg-[#F4EEDF] p-3"
                   >
                     <span
                       className="mt-0.5 h-2.5 w-2.5 shrink-0 rounded-full"
@@ -135,11 +135,11 @@ export default function SimulasiUasPage() {
                       aria-hidden="true"
                     />
                     <div className="min-w-0">
-                      <p className="text-sm font-medium text-[#17212B]">
+                      <p className="text-sm font-medium text-[#24343C]">
                         {row.label}{" "}
-                        <span className="font-mono text-xs text-[#315E8A]">{row.count}</span>
+                        <span className="font-mono text-xs text-[#2E5A6B]">{row.count}</span>
                       </p>
-                      <p className="text-[11px] text-[#64748B]">{row.grading}</p>
+                      <p className="text-[11px] text-[#6D6656]">{row.grading}</p>
                     </div>
                   </li>
                 ))}
@@ -147,24 +147,24 @@ export default function SimulasiUasPage() {
             </section>
 
             <section>
-              <h2 className="text-lg font-semibold text-[#17212B]">Alur Simulasi</h2>
+              <h2 className="text-lg font-semibold text-[#24343C]">Alur Simulasi</h2>
               <ol className="mt-3 grid gap-2.5 sm:grid-cols-2">
                 {FLOW.map((step, index) => (
                   <li
                     key={step.title}
-                    className="flex items-start gap-3 rounded-xl border border-[#E5EAF0] bg-white p-4"
+                    className="flex items-start gap-3 rounded-xl border border-[#E6DDCA] bg-[#FFFCF4] p-4"
                   >
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#F1F6FA] text-[#315E8A]">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#E9EFE8] text-[#2E5A6B]">
                       <step.icon className="h-4 w-4" aria-hidden="true" />
                     </span>
                     <div>
-                      <p className="text-sm font-semibold text-[#17212B]">
-                        <span className="mr-1.5 font-mono text-[11px] text-[#94A3B8]">
+                      <p className="text-sm font-semibold text-[#24343C]">
+                        <span className="mr-1.5 font-mono text-[11px] text-[#9A9280]">
                           0{index + 1}
                         </span>
                         {step.title}
                       </p>
-                      <p className="mt-0.5 text-xs leading-relaxed text-[#64748B]">
+                      <p className="mt-0.5 text-xs leading-relaxed text-[#6D6656]">
                         {step.description}
                       </p>
                     </div>
@@ -174,7 +174,7 @@ export default function SimulasiUasPage() {
             </section>
 
             <section>
-              <h2 className="text-lg font-semibold text-[#17212B]">Panduan & Aturan</h2>
+              <h2 className="text-lg font-semibold text-[#24343C]">Panduan & Aturan</h2>
               <Accordion className="mt-3" items={GUIDE_ITEMS} defaultOpenId="timer" />
             </section>
 
@@ -190,7 +190,7 @@ export default function SimulasiUasPage() {
 
             <Alert variant="info">
               <p className="flex items-start gap-2">
-                <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#315E8A]" aria-hidden="true" />
+                <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#2E5A6B]" aria-hidden="true" />
                 <span>{UAS_COMPREHENSIVE_BLUEPRINT.gradingNotice}</span>
               </p>
             </Alert>
@@ -199,11 +199,11 @@ export default function SimulasiUasPage() {
           <aside className="space-y-4 lg:sticky lg:top-20 lg:self-start">
             <ExamStartButton />
 
-            <div className="rounded-xl border border-[#E5EAF0] bg-white p-5">
-              <h2 className="flex items-center gap-1.5 text-sm font-semibold text-[#17212B]">
-                <ListChecks className="h-4 w-4 text-[#4F827D]" aria-hidden="true" /> Checklist Kesiapan
+            <div className="rounded-xl border border-[#E6DDCA] bg-[#FFFCF4] p-5">
+              <h2 className="flex items-center gap-1.5 text-sm font-semibold text-[#24343C]">
+                <ListChecks className="h-4 w-4 text-[#5C7F6D]" aria-hidden="true" /> Checklist Kesiapan
               </h2>
-              <ul className="mt-3 space-y-2 text-sm text-[#475569]">
+              <ul className="mt-3 space-y-2 text-sm text-[#4A5560]">
                 {[
                   "Sudah membaca ringkasan Modul 1–8",
                   "Sudah mencoba checkpoint tiap bab",
@@ -211,7 +211,7 @@ export default function SimulasiUasPage() {
                   "Siap mengerjakan 120 menit tanpa distraksi",
                 ].map((item) => (
                   <li key={item} className="flex items-start gap-2">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#34765B]" aria-hidden="true" />
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#3F7A5E]" aria-hidden="true" />
                     <span className="leading-relaxed">{item}</span>
                   </li>
                 ))}
@@ -226,31 +226,31 @@ export default function SimulasiUasPage() {
               </div>
             </div>
 
-            <div className="rounded-xl border border-[#D7E2EE] bg-[#F1F6FA] p-5">
-              <h2 className="flex items-center gap-1.5 text-sm font-semibold text-[#17212B]">
-                <Clock className="h-4 w-4 text-[#315E8A]" aria-hidden="true" /> Ringkasan Waktu
+            <div className="rounded-xl border border-[#D8D0BE] bg-[#E9EFE8] p-5">
+              <h2 className="flex items-center gap-1.5 text-sm font-semibold text-[#24343C]">
+                <Clock className="h-4 w-4 text-[#2E5A6B]" aria-hidden="true" /> Ringkasan Waktu
               </h2>
               <dl className="mt-3 space-y-2 text-sm">
                 <div className="flex items-center justify-between">
-                  <dt className="text-[#64748B]">Total durasi</dt>
-                  <dd className="font-medium text-[#17212B]">120 menit</dd>
+                  <dt className="text-[#6D6656]">Total durasi</dt>
+                  <dd className="font-medium text-[#24343C]">120 menit</dd>
                 </div>
                 <div className="flex items-center justify-between">
-                  <dt className="text-[#64748B]">Rata-rata per soal</dt>
-                  <dd className="font-medium text-[#17212B]">±3 menit</dd>
+                  <dt className="text-[#6D6656]">Rata-rata per soal</dt>
+                  <dd className="font-medium text-[#24343C]">±3 menit</dd>
                 </div>
                 <div className="flex items-center justify-between">
-                  <dt className="text-[#64748B]">Soal objektif</dt>
-                  <dd className="font-medium text-[#17212B]">{autoCount} soal</dd>
+                  <dt className="text-[#6D6656]">Soal objektif</dt>
+                  <dd className="font-medium text-[#24343C]">{autoCount} soal</dd>
                 </div>
                 <div className="flex items-center justify-between">
-                  <dt className="text-[#64748B]">Soal rubrik</dt>
-                  <dd className="font-medium text-[#17212B]">
+                  <dt className="text-[#6D6656]">Soal rubrik</dt>
+                  <dd className="font-medium text-[#24343C]">
                     {UAS_QUESTIONS.length - autoCount} soal
                   </dd>
                 </div>
               </dl>
-              <p className="mt-3 flex items-start gap-1.5 border-t border-[#D7E2EE] pt-3 text-[11px] leading-relaxed text-[#64748B]">
+              <p className="mt-3 flex items-start gap-1.5 border-t border-[#D8D0BE] pt-3 text-[11px] leading-relaxed text-[#6D6656]">
                 <FileCode2 className="mt-0.5 h-3 w-3 shrink-0" aria-hidden="true" />
                 Soal implementasi tidak dieksekusi otomatis; evaluasi memakai rubrik.
               </p>

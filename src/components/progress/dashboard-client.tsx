@@ -37,7 +37,7 @@ export function DashboardClient() {
   const [moduleFilter, setModuleFilter] = useState<ModuleFilter>("all");
 
   if (!hasHydrated) {
-    return <div className="py-12 text-center text-sm text-[#64748B]">Memuat dashboard...</div>;
+    return <div className="py-12 text-center text-sm text-[#6D6656]">Memuat dashboard...</div>;
   }
 
   const lastChapter = lastVisitedChapter ? getChapterBySlug(lastVisitedChapter) : undefined;
@@ -80,17 +80,17 @@ export function DashboardClient() {
   return (
     <div className="space-y-6">
       {/* Continue learning */}
-      <section className="relative overflow-hidden rounded-2xl border border-[#D7E2EE] bg-[#F1F6FA] p-6 sm:p-7">
+      <section className="relative overflow-hidden rounded-2xl border border-[#D8D0BE] bg-[#E9EFE8] p-6 sm:p-7">
         <div className="pointer-events-none absolute inset-0 hero-glow" aria-hidden="true" />
         <div className="relative grid gap-6 lg:grid-cols-[1.4fr_1fr] lg:items-center">
           <div>
-            <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#315E8A]">
+            <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#2E5A6B]">
               <Compass className="h-3.5 w-3.5" aria-hidden="true" /> Lanjutkan Belajar
             </p>
-            <h2 className="mt-2 text-xl font-semibold tracking-tight text-[#17212B] sm:text-2xl">
+            <h2 className="mt-2 text-xl font-semibold tracking-tight text-[#24343C] sm:text-2xl">
               Modul {continueChapter.number} — {continueChapter.title}
             </h2>
-            <p className="mt-2 max-w-xl text-sm leading-relaxed text-[#475569]">
+            <p className="mt-2 max-w-xl text-sm leading-relaxed text-[#4A5560]">
               {lastChapter
                 ? "Terakhir Anda membuka bab ini. Lanjutkan membaca atau uji pemahaman dengan checkpoint interaktif."
                 : "Ini bab yang direkomendasikan untuk Anda mulai. Ikuti urutan modul agar fondasi PBO terbangun runtut."}
@@ -109,13 +109,13 @@ export function DashboardClient() {
               </Button>
             </div>
           </div>
-          <div className="rounded-xl border border-[#E5EAF0] bg-white p-4">
+          <div className="rounded-xl border border-[#E6DDCA] bg-[#FFFCF4] p-4">
             <div className="flex items-center justify-between text-sm">
-              <span className="font-medium text-[#17212B]">Progres keseluruhan</span>
-              <span className="font-semibold text-[#315E8A]">{overallProgress}%</span>
+              <span className="font-medium text-[#24343C]">Progres keseluruhan</span>
+              <span className="font-semibold text-[#2E5A6B]">{overallProgress}%</span>
             </div>
             <Progress value={overallProgress} className="mt-2" />
-            <dl className="mt-3 space-y-1.5 text-xs text-[#64748B]">
+            <dl className="mt-3 space-y-1.5 text-xs text-[#6D6656]">
               <div className="flex justify-between">
                 <dt>Bab selesai</dt>
                 <dd>
@@ -144,19 +144,19 @@ export function DashboardClient() {
             icon: BookOpen,
             label: "Bab selesai",
             value: `${completedChapters.length}/${ALL_CHAPTERS.length}`,
-            tone: "bg-[#F1F6FA] text-[#315E8A]",
+            tone: "bg-[#E9EFE8] text-[#2E5A6B]",
           },
           {
             icon: CheckCircle2,
             label: "Checkpoint",
             value: `${checkpointProgress}%`,
-            tone: "bg-[#EFF8F4] text-[#34765B]",
+            tone: "bg-[#EFF8F4] text-[#3F7A5E]",
           },
           {
             icon: TrendingUp,
             label: "Akurasi latihan",
             value: `${accuracy}%`,
-            tone: "bg-[#F0F7F6] text-[#3F6B67]",
+            tone: "bg-[#EAF0E9] text-[#4A6E5E]",
           },
           {
             icon: Sparkles,
@@ -167,14 +167,14 @@ export function DashboardClient() {
         ].map((stat) => (
           <div
             key={stat.label}
-            className="flex items-center gap-3 rounded-xl border border-[#E5EAF0] bg-white p-3.5"
+            className="flex items-center gap-3 rounded-xl border border-[#E6DDCA] bg-[#FFFCF4] p-3.5"
           >
             <span className={`flex h-9 w-9 items-center justify-center rounded-md ${stat.tone}`}>
               <stat.icon className="h-4.5 w-4.5" aria-hidden="true" />
             </span>
             <div>
-              <p className="text-lg font-semibold leading-tight text-[#17212B]">{stat.value}</p>
-              <p className="text-xs text-[#64748B]">{stat.label}</p>
+              <p className="text-lg font-semibold leading-tight text-[#24343C]">{stat.value}</p>
+              <p className="text-xs text-[#6D6656]">{stat.label}</p>
             </div>
           </div>
         ))}
@@ -182,9 +182,9 @@ export function DashboardClient() {
 
       <div className="grid gap-6 lg:grid-cols-[1.5fr_1fr]">
         {/* Module progress */}
-        <section className="rounded-xl border border-[#E5EAF0] bg-white p-5">
+        <section className="rounded-xl border border-[#E6DDCA] bg-[#FFFCF4] p-5">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-            <h2 className="text-sm font-semibold text-[#17212B]">Progres Modul</h2>
+            <h2 className="text-sm font-semibold text-[#24343C]">Progres Modul</h2>
             <div className="flex items-center gap-2">
               <Select
                 label="Filter modul"
@@ -206,9 +206,9 @@ export function DashboardClient() {
             </div>
           </div>
           {filteredChapters.length === 0 ? (
-            <p className="mt-4 rounded-md border border-dashed border-[#E5EAF0] bg-[#F8FAFC] p-4 text-sm text-[#64748B]">
+            <p className="mt-4 rounded-md border border-dashed border-[#E6DDCA] bg-[#F4EEDF] p-4 text-sm text-[#6D6656]">
               Belum ada modul pada filter ini.{" "}
-              <Link href="/materi" className="text-[#315E8A] underline">
+              <Link href="/materi" className="text-[#2E5A6B] underline">
                 Mulai dari materi
               </Link>
               .
@@ -227,22 +227,22 @@ export function DashboardClient() {
                   <li key={chapter.id}>
                     <Link
                       href={`/materi/${chapter.slug}`}
-                      className="block rounded-md border border-[#E5EAF0] px-3 py-2.5 transition-colors hover:border-[#315E8A]"
+                      className="block rounded-md border border-[#E6DDCA] px-3 py-2.5 transition-colors hover:border-[#2E5A6B]"
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <span className="flex items-center gap-2 text-sm text-[#17212B]">
-                          <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#F1F6FA] text-[10px] font-semibold text-[#315E8A]">
+                        <span className="flex items-center gap-2 text-sm text-[#24343C]">
+                          <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#E9EFE8] text-[10px] font-semibold text-[#2E5A6B]">
                             {chapter.number}
                           </span>
                           {chapter.title}
                         </span>
                         {isCompleted ? (
                           <CheckCircle2
-                            className="h-4 w-4 shrink-0 text-[#34765B]"
+                            className="h-4 w-4 shrink-0 text-[#3F7A5E]"
                             aria-label="Selesai"
                           />
                         ) : (
-                          <span className="text-xs text-[#94A3B8]">{pct}%</span>
+                          <span className="text-xs text-[#9A9280]">{pct}%</span>
                         )}
                       </div>
                       <Progress value={isCompleted ? 100 : pct} className="mt-1.5 h-1" />
@@ -256,13 +256,13 @@ export function DashboardClient() {
 
         <div className="space-y-6">
           {/* UAS shortcut */}
-          <section className="rounded-xl border border-[#E5EAF0] bg-white p-5">
-            <h2 className="flex items-center gap-1.5 text-sm font-semibold text-[#17212B]">
-              <Timer className="h-4 w-4 text-[#315E8A]" aria-hidden="true" /> Persiapan UAS
+          <section className="rounded-xl border border-[#E6DDCA] bg-[#FFFCF4] p-5">
+            <h2 className="flex items-center gap-1.5 text-sm font-semibold text-[#24343C]">
+              <Timer className="h-4 w-4 text-[#2E5A6B]" aria-hidden="true" /> Persiapan UAS
             </h2>
             {activeExamSession ? (
               <>
-                <p className="mt-1.5 text-sm text-[#64748B]">
+                <p className="mt-1.5 text-sm text-[#6D6656]">
                   Ada sesi simulasi yang belum dikumpulkan. Lanjutkan sebelum waktu habis.
                 </p>
                 <Button asChild size="sm" className="mt-3">
@@ -273,8 +273,8 @@ export function DashboardClient() {
               </>
             ) : lastExam ? (
               <>
-                <div className="mt-3 flex items-center justify-between rounded-lg bg-[#F8FAFC] px-3 py-2">
-                  <span className="text-xs text-[#64748B]">Skor objektif terakhir</span>
+                <div className="mt-3 flex items-center justify-between rounded-lg bg-[#F4EEDF] px-3 py-2">
+                  <span className="text-xs text-[#6D6656]">Skor objektif terakhir</span>
                   <Badge
                     variant={
                       lastExam.percentageAuto >= 75
@@ -287,7 +287,7 @@ export function DashboardClient() {
                     {lastExam.percentageAuto}%
                   </Badge>
                 </div>
-                <p className="mt-2 text-xs text-[#64748B]">
+                <p className="mt-2 text-xs text-[#6D6656]">
                   {lastExam.autoCorrectCount}/{lastExam.autoGradedCount} soal benar
                 </p>
                 <div className="mt-3 flex flex-wrap gap-2">
@@ -303,7 +303,7 @@ export function DashboardClient() {
               </>
             ) : (
               <>
-                <p className="mt-1.5 text-sm text-[#64748B]">
+                <p className="mt-1.5 text-sm text-[#6D6656]">
                   Uji kesiapan dengan 40 soal gabungan Modul 1–8 selama 120 menit.
                 </p>
                 <Button asChild size="sm" className="mt-3">
@@ -316,14 +316,14 @@ export function DashboardClient() {
           </section>
 
           {/* Recent activity */}
-          <section className="rounded-xl border border-[#E5EAF0] bg-white p-5">
-            <h2 className="flex items-center gap-1.5 text-sm font-semibold text-[#17212B]">
-              <History className="h-4 w-4 text-[#4F827D]" aria-hidden="true" /> Aktivitas Terbaru
+          <section className="rounded-xl border border-[#E6DDCA] bg-[#FFFCF4] p-5">
+            <h2 className="flex items-center gap-1.5 text-sm font-semibold text-[#24343C]">
+              <History className="h-4 w-4 text-[#5C7F6D]" aria-hidden="true" /> Aktivitas Terbaru
             </h2>
             {recentAttempts.length === 0 ? (
-              <p className="mt-2 text-sm text-[#64748B]">
+              <p className="mt-2 text-sm text-[#6D6656]">
                 Belum ada latihan. Mulai dari{" "}
-                <Link href="/latihan" className="text-[#315E8A] underline">
+                <Link href="/latihan" className="text-[#2E5A6B] underline">
                   Pusat Latihan
                 </Link>
                 .
@@ -336,9 +336,9 @@ export function DashboardClient() {
                   return (
                     <li
                       key={attempt.questionId}
-                      className="flex items-center justify-between gap-2 border-b border-[#EEF2F6] pb-2 text-xs last:border-0 last:pb-0"
+                      className="flex items-center justify-between gap-2 border-b border-[#EFE7D6] pb-2 text-xs last:border-0 last:pb-0"
                     >
-                      <span className="min-w-0 truncate text-[#475569]">
+                      <span className="min-w-0 truncate text-[#4A5560]">
                         {question?.id ?? attempt.questionId}
                         {chapter ? ` · Modul ${chapter.number}` : ""}
                       </span>
@@ -371,15 +371,15 @@ export function DashboardClient() {
         </div>
       </div>
 
-      <section className="rounded-xl border border-[#E5EAF0] bg-white p-5">
-        <h2 className="flex items-center gap-1.5 text-sm font-semibold text-[#17212B]">
-          <Clock className="h-4 w-4 text-[#94A3B8]" aria-hidden="true" /> Rekomendasi Berikutnya
+      <section className="rounded-xl border border-[#E6DDCA] bg-[#FFFCF4] p-5">
+        <h2 className="flex items-center gap-1.5 text-sm font-semibold text-[#24343C]">
+          <Clock className="h-4 w-4 text-[#9A9280]" aria-hidden="true" /> Rekomendasi Berikutnya
         </h2>
-        <p className="mt-1.5 text-sm leading-relaxed text-[#64748B]">
+        <p className="mt-1.5 text-sm leading-relaxed text-[#6D6656]">
           Selesaikan bab{" "}
           <Link
             href={`/materi/${nextChapter.slug}`}
-            className="font-medium text-[#315E8A] underline"
+            className="font-medium text-[#2E5A6B] underline"
           >
             {nextChapter.title}
           </Link>{" "}

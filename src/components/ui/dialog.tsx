@@ -34,7 +34,7 @@ const DialogContent = React.forwardRef<
     <DialogPrimitive.Content
       ref={ref}
       className={cn(
-        "fixed left-1/2 top-1/2 z-50 w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 rounded-lg border border-[#E5EAF0] bg-white p-6 shadow-lg focus:outline-none",
+        "fixed left-1/2 top-1/2 z-50 w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 rounded-lg border border-[#E6DDCA] bg-[#FFFCF4] p-6 shadow-lg focus:outline-none",
         className
       )}
       {...props}
@@ -42,7 +42,7 @@ const DialogContent = React.forwardRef<
       {children}
       <DialogPrimitive.Close
         aria-label="Tutup dialog"
-        className="absolute right-4 top-4 rounded-md p-1 text-[#64748B] hover:bg-[#F8FAFC] hover:text-[#17212B]"
+        className="absolute right-4 top-4 rounded-md p-1 text-[#6D6656] hover:bg-[#F4EEDF] hover:text-[#24343C]"
       >
         <X className="h-4 w-4" />
       </DialogPrimitive.Close>
@@ -65,7 +65,7 @@ const DialogTitle = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <DialogPrimitive.Title
     ref={ref}
-    className={cn("text-lg font-semibold text-[#17212B]", className)}
+    className={cn("text-lg font-semibold text-[#24343C]", className)}
     {...props}
   />
 ));
@@ -77,7 +77,7 @@ const DialogDescription = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <DialogPrimitive.Description
     ref={ref}
-    className={cn("text-sm text-[#64748B]", className)}
+    className={cn("text-sm text-[#6D6656]", className)}
     {...props}
   />
 ));

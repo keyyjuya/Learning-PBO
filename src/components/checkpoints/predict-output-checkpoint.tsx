@@ -90,10 +90,10 @@ export function PredictOutputCheckpointWidget({
             <label
               key={index}
               className={cn(
-                "flex cursor-pointer items-start gap-2.5 rounded-md border bg-white px-3 py-2 text-sm transition-colors",
+                "flex cursor-pointer items-start gap-2.5 rounded-md border bg-[#FFFCF4] px-3 py-2 text-sm transition-colors",
                 selected === index
-                  ? "border-[#315E8A] ring-1 ring-[#315E8A]"
-                  : "border-[#E5EAF0] hover:border-[#CBD5E1]"
+                  ? "border-[#2E5A6B] ring-1 ring-[#2E5A6B]"
+                  : "border-[#E6DDCA] hover:border-[#CBBFA8]"
               )}
             >
               <input
@@ -103,7 +103,7 @@ export function PredictOutputCheckpointWidget({
                 checked={selected === index}
                 onChange={() => setSelected(index)}
               />
-              <span className="whitespace-pre-wrap font-mono text-xs text-[#17212B]">
+              <span className="whitespace-pre-wrap font-mono text-xs text-[#24343C]">
                 {option}
               </span>
             </label>
@@ -111,7 +111,7 @@ export function PredictOutputCheckpointWidget({
         </fieldset>
       ) : (
         <div>
-          <label htmlFor={`${checkpoint.id}-answer`} className="text-xs font-medium text-[#64748B]">
+          <label htmlFor={`${checkpoint.id}-answer`} className="text-xs font-medium text-[#6D6656]">
             Tulis output eksak
           </label>
           <textarea
@@ -120,13 +120,13 @@ export function PredictOutputCheckpointWidget({
             onChange={(event) => setText(event.target.value)}
             rows={3}
             placeholder="Contoh: 3:2:Sesuai"
-            className="mt-1.5 w-full rounded-md border border-[#E5EAF0] bg-white px-3 py-2 font-mono text-xs text-[#17212B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#315E8A]"
+            className="mt-1.5 w-full rounded-md border border-[#E6DDCA] bg-[#FFFCF4] px-3 py-2 font-mono text-xs text-[#24343C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2E5A6B]"
           />
         </div>
       )}
 
       {feedback?.status === "correct" ? (
-        <p className="flex items-center gap-1.5 text-xs text-[#34765B]">
+        <p className="flex items-center gap-1.5 text-xs text-[#3F7A5E]">
           <Check className="h-3.5 w-3.5" aria-hidden="true" /> Checkpoint selesai.
         </p>
       ) : null}

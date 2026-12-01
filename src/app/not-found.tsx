@@ -16,13 +16,13 @@ export default function NotFound() {
         aria-hidden="true"
       />
       <div className="relative mx-auto flex max-w-[1280px] flex-col items-center justify-center px-4 py-24 text-center sm:px-6">
-        <p className="font-mono text-sm font-semibold uppercase tracking-[0.3em] text-[#315E8A]">
+        <p className="font-mono text-sm font-semibold uppercase tracking-[0.3em] text-[#2E5A6B]">
           404
         </p>
-        <h1 className="mt-3 text-3xl font-semibold tracking-tight text-[#17212B] sm:text-4xl">
+        <h1 className="mt-3 text-3xl font-semibold tracking-tight text-[#24343C] sm:text-4xl">
           Halaman tidak ditemukan
         </h1>
-        <p className="mt-3 max-w-md text-sm leading-relaxed text-[#64748B]">
+        <p className="mt-3 max-w-md text-sm leading-relaxed text-[#6D6656]">
           Tautan yang Anda buka mungkin sudah berubah atau tidak tersedia. Kembali ke beranda atau
           lanjutkan belajar dari daftar materi.
         </p>
@@ -37,8 +37,8 @@ export default function NotFound() {
           </Button>
         </div>
 
-        <div className="mt-10 w-full max-w-2xl rounded-xl border border-[#E5EAF0] bg-white p-4 text-left">
-          <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#4F827D]">
+        <div className="mt-10 w-full max-w-2xl rounded-xl border border-[#E6DDCA] bg-[#FFFCF4] p-4 text-left">
+          <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#5C7F6D]">
             <Compass className="h-3.5 w-3.5" aria-hidden="true" /> Mungkin Anda mencari
           </p>
           <div className="mt-3 grid gap-1 sm:grid-cols-2">
@@ -46,13 +46,13 @@ export default function NotFound() {
               <Link
                 key={chapter.id}
                 href={`/materi/${chapter.slug}`}
-                className="group flex items-center justify-between gap-2 rounded-md px-2.5 py-2 text-sm text-[#475569] transition-colors hover:bg-[#F8FAFC] hover:text-[#315E8A]"
+                className="group flex items-center justify-between gap-2 rounded-md px-2.5 py-2 text-sm text-[#4A5560] transition-colors hover:bg-[#F4EEDF] hover:text-[#2E5A6B]"
               >
                 <span className="truncate">
                   Bab {String(chapter.number).padStart(2, "0")} — {chapter.title}
                 </span>
                 <ArrowRight
-                  className="h-3.5 w-3.5 shrink-0 text-[#CBD5E1] transition-transform group-hover:translate-x-0.5"
+                  className="h-3.5 w-3.5 shrink-0 text-[#CBBFA8] transition-transform group-hover:translate-x-0.5"
                   aria-hidden="true"
                 />
               </Link>
