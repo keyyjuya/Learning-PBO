@@ -7,7 +7,7 @@ import type { NextConfig } from "next";
  * working from the site root.
  */
 const isGithubPages = process.env.GITHUB_PAGES === "true";
-const repoName = "PBOVERSE";
+const repoName = "Learning-PBO";
 
 const nextConfig: NextConfig = {
   ...(isGithubPages
